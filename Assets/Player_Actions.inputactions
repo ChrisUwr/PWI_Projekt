@@ -3,13 +3,13 @@
     "name": "Player_Actions",
     "maps": [
         {
-            "name": "PlayerInput",
-            "id": "c2c684bc-3cde-4539-a00f-fe62298b71fa",
+            "name": "Player Input",
+            "id": "1406c3af-a172-4eba-b328-324b91bde67e",
             "actions": [
                 {
-                    "name": "Walking",
+                    "name": "Move",
                     "type": "Value",
-                    "id": "7b586b38-accf-4cc6-8706-b081f3b179f6",
+                    "id": "652dc3a3-613c-463a-a764-5615534f0465",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -19,7 +19,7 @@
                 {
                     "name": "Attack",
                     "type": "Button",
-                    "id": "5d529f70-d776-4458-897e-f094455afc5f",
+                    "id": "8e19afd6-b956-4c6f-9f2c-c75796d982b7",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -30,62 +30,62 @@
             "bindings": [
                 {
                     "name": "2D Vector",
-                    "id": "eddc003d-7f7f-44ff-8605-5d2e2d1f841d",
+                    "id": "11c0e73c-23be-46b2-b001-e59a8e458f46",
                     "path": "2DVector",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walking",
+                    "action": "Move",
                     "isComposite": true,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "up",
-                    "id": "831de814-5027-480e-97b5-4d20a9065fa1",
+                    "id": "e2d923b6-e39d-4f40-8c98-70f20bb8ba3e",
                     "path": "<Keyboard>/w",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walking",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "down",
-                    "id": "99edb15c-d55a-4687-a395-23f5a78332de",
+                    "id": "aa37db6a-13d5-4b6f-9bf2-ebc1f36c4c26",
                     "path": "<Keyboard>/s",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walking",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "left",
-                    "id": "0adf7b8c-5836-4df0-8b30-379335d43907",
+                    "id": "dbc964b4-0728-401d-94af-62146ebe63d4",
                     "path": "<Keyboard>/a",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walking",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "right",
-                    "id": "cc27157f-db26-4cb2-b96e-3e9c67c2f022",
+                    "id": "aadacc0c-0148-4969-8988-19f614443f9e",
                     "path": "<Keyboard>/d",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Walking",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
                 },
                 {
                     "name": "",
-                    "id": "fe6ab801-596b-4f8d-a11d-d1fd921a0857",
+                    "id": "7019d2c4-8ecd-415f-b341-486fde2a4c6e",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
@@ -97,17 +97,5 @@
             ]
         }
     ],
-    "controlSchemes": [
-        {
-            "name": "Keyboard",
-            "bindingGroup": "Keyboard",
-            "devices": [
-                {
-                    "devicePath": "<Keyboard>",
-                    "isOptional": false,
-                    "isOR": false
-                }
-            ]
-        }
-    ]
+    "controlSchemes": []
 }

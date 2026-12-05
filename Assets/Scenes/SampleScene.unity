@@ -489,6 +489,7 @@ GameObject:
   - component: {fileID: 677654562}
   - component: {fileID: 677654561}
   - component: {fileID: 677654560}
+  - component: {fileID: 677654564}
   - component: {fileID: 677654558}
   - component: {fileID: 677654563}
   - component: {fileID: 677654557}
@@ -538,15 +539,27 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 7b586b38-accf-4cc6-8706-b081f3b179f6
-    m_ActionName: 'PlayerInput/Walking[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
+    m_ActionId: 652dc3a3-613c-463a-a764-5615534f0465
+    m_ActionName: 'Player Input/Walk[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
   - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 5d529f70-d776-4458-897e-f094455afc5f
-    m_ActionName: 'PlayerInput/Attack[/Mouse/leftButton]'
+      m_Calls:
+      - m_Target: {fileID: 677654564}
+        m_TargetAssemblyTypeName: PlayerAttack, Assembly-CSharp
+        m_MethodName: OnAttack
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 8e19afd6-b956-4c6f-9f2c-c75796d982b7
+    m_ActionName: 'Player Input/Attack[/Mouse/leftButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
-  m_DefaultActionMap: PlayerInput
+  m_DefaultActionMap: 1406c3af-a172-4eba-b328-324b91bde67e
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
 --- !u!50 &677654558
@@ -700,6 +713,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &677654564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677654556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53582f59e2520f644b3a2c94e0ec12b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  equippedWeapon: {fileID: 11400000, guid: 737c71f80add4da499a417baed0afbfd, type: 2}
 --- !u!1 &748760490
 GameObject:
   m_ObjectHideFlags: 0
@@ -811,7 +837,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
@@ -838,11 +864,11 @@ GameObject:
   - component: {fileID: 1828839093}
   m_Layer: 0
   m_Name: Enemy (Test)
-  m_TagString: Player
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!195 &1828839093
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1082,7 +1108,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 1}

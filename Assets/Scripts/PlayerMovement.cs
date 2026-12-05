@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 
+[RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
@@ -24,6 +25,10 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         MoveController();
+    }
+
+    private void Update()
+    {
         TurnController();
     }
 
