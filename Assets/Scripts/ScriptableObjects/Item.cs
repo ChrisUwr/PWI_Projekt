@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[CreateAssetMenu(fileName = "Item", menuName = "Scriptable Objects/Item")]
 public abstract class Item : ScriptableObject
 {
     public Image Icon;
+    public string Name;
+    public string Description;
 }

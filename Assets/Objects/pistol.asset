@@ -9,11 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84dbedb2263502148a28b525921f7211, type: 3}
+  m_Script: {fileID: 11500000, guid: 54576e5092c3f0342bafe29822371755, type: 3}
   m_Name: pistol
-  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
   Icon: {fileID: 0}
+  Name: 
+  Description: 
   Damage: 1
-  Durability: 6
   AttackOffset: 0.5
   Projectile: {fileID: 6679786325455763994, guid: b50b4d8de70dd01479cff54fbe9724a0, type: 3}
