@@ -36,11 +36,24 @@ public class PlayerAttack : MonoBehaviour
             if(isAttacking)
             {
                 GameObject instanceProjectile = Instantiate(equippedWeapon.Projectile, transform.position, transform.rotation);
-                Projectile proj = instanceProjectile.GetComponent<Projectile>();
-                proj.damage = equippedWeapon.Damage;
 
-                Ownership ownership = instanceProjectile.GetComponent<Ownership>();
-                ownership.owner = gameObject;
+                if(instanceProjectile.TryGetComponent<Projectile>(out Projectile proj))
+                {
+                    proj.damage = equippedWeapon.Damage;
+                }
+                else
+                {
+                    Debug.LogError("No Projectile component attached to object.");
+                }
+
+                if(instanceProjectile.TryGetComponent<Ownership>(out Ownership ownership))
+                {
+                    ownership.owner = gameObject;
+                }
+                else
+                {
+                    Debug.LogError("No Ownership component attached to object.");
+                }
 
                 yield return new WaitForSeconds(equippedWeapon.AttackOffset);
             }
