@@ -35,7 +35,15 @@ public class PlayerAttack : MonoBehaviour
             
             if(isAttacking)
             {
-                GameObject instanceProjectile = Instantiate(equippedWeapon.Projectile, transform.position, transform.rotation);
+                Quaternion projectileRotation = Quaternion.Euler(
+                    0f, 0f, 
+                    Utils.GetAngleTowards(transform.position, Utils.GetCurrentMousePosition()) - 90f
+                );
+                
+                GameObject instanceProjectile = Instantiate(
+                    equippedWeapon.Projectile, 
+                    transform.position, projectileRotation
+                );
 
                 if(instanceProjectile.TryGetComponent<Projectile>(out Projectile proj))
                 {

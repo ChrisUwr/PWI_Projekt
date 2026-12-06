@@ -9,8 +9,10 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
 
     private Vector2 direction;
-    private Vector2 mousePosition;
+
+    [Header("Movement Stats")]
     [SerializeField] private float moveSpeed = 1f;
+    [SerializeField] private bool turnTowardsMouse = false;
 
     private void Awake()
     {
@@ -40,13 +42,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void TurnController()
     {
-        Vector2 screenPos = Mouse.current.position.ReadValue();
-        Vector3 screenPos3 = new Vector3(screenPos.x, screenPos.y, Camera.main.transform.position.z);
-        mousePosition = Camera.main.ScreenToWorldPoint(screenPos3);
-        
-        Vector2 dirVect = mousePosition - (Vector2)transform.position;
-        float angleRad = Mathf.Atan2(dirVect.y, dirVect.x);
-        float angle = angleRad * Mathf.Rad2Deg;
+        if(!turnTowardsMouse)
+        {
+            rb.rotation = 0f;
+            return;
+        }
+
+        float angle = Utils.GetAngleTowards(transform.position, Utils.GetCurrentMousePosition());
         rb.rotation = angle - 90f;
     }
 }

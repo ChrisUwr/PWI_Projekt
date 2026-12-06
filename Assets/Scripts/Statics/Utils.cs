@@ -1,8 +1,25 @@
 using UnityEngine;
 using System.Linq;
+using UnityEngine.InputSystem;
 
 public class Utils : MonoBehaviour
 {
+    public static Vector3 GetCurrentMousePosition()
+    {
+        Vector2 screenPos = Mouse.current.position.ReadValue();
+        Vector3 screenPos3 = new Vector3(screenPos.x, screenPos.y, Camera.main.transform.position.z);
+        return Camera.main.ScreenToWorldPoint(screenPos3);
+
+    }
+
+    public static float GetAngleTowards(Vector3 vect1, Vector3 vect2)
+    {
+        Vector3 dirVect = vect2 - vect1;
+        float angleRad = Mathf.Atan2(dirVect.y, dirVect.x);
+        float angle = angleRad * Mathf.Rad2Deg;
+        return angle;
+    }
+
     public static GameObject[] FindGameObjectsWithTags(params string[] tags)
     {
         GameObject[] combined = new GameObject[0];
