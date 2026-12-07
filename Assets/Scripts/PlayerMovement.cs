@@ -4,11 +4,9 @@ using UnityEngine.InputSystem.Interactions;
 
 [RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(Animator))]
 public class PlayerMovement : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private Animator animator;
 
     private Vector2 direction;
 
@@ -16,21 +14,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 1f;
     [SerializeField] private bool turnTowardsMouse = false;
 
-    private const string MOVE_X = "MoveX";
-    private const string MOVE_Y = "MoveY";
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
     {
         direction = ctx.ReadValue<Vector2>();
-
-        animator.SetInteger(MOVE_X, Mathf.RoundToInt(direction.x));
-        animator.SetInteger(MOVE_Y, Mathf.RoundToInt(direction.y));
     }
 
     private void FixedUpdate()
