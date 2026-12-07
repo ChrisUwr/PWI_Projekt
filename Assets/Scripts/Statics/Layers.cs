@@ -9,4 +9,5 @@ public class Layers
 
     // Custom layers
     public static int Walls = 6;
+    public static int Triggers = 7;
 }
