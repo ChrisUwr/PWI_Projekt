@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: walk side R
-  serializedVersion: 8
+  serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -22,9 +22,9 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 2437591682037102457, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
-    - time: 0.25
+    - time: 0.21666667
       value: {fileID: -3964899119344600469, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
-    - time: 0.5
+    - time: 0.41666666
       value: {fileID: 4203728666292411005, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
     attribute: m_Sprite
     path: 
@@ -47,7 +47,6 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
-      metaData: 0
     pptrCurveMapping:
     - {fileID: 2437591682037102457, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
     - {fileID: -3964899119344600469, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
@@ -57,7 +56,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.51666665
+    m_StopTime: 0.43333334
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

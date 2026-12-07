@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: side walk L
-  serializedVersion: 8
+  serializedVersion: 7
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -22,9 +22,9 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: -4536730062451840219, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
-    - time: 0.25
+    - time: 0.21666667
       value: {fileID: -6860889700566604295, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
-    - time: 0.5
+    - time: 0.41666666
       value: {fileID: -770018906082048757, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
     attribute: m_Sprite
     path: 
@@ -47,7 +47,6 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
-      metaData: 0
     pptrCurveMapping:
     - {fileID: -4536730062451840219, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
     - {fileID: -6860889700566604295, guid: d7e0420d6f6e1c84bae752a6081533ed, type: 3}
@@ -57,7 +56,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.51666665
+    m_StopTime: 0.43333334
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

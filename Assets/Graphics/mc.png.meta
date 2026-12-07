@@ -90,7 +90,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 15
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -245,7 +245,7 @@ TextureImporter:
         serializedVersion: 2
         x: 69
         y: 67
-        width: 15
+        width: 16
         height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -267,7 +267,7 @@ TextureImporter:
         serializedVersion: 2
         x: 3
         y: 45
-        width: 15
+        width: 16
         height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -333,7 +333,7 @@ TextureImporter:
         serializedVersion: 2
         x: 2
         y: 23
-        width: 15
+        width: 16
         height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -399,7 +399,7 @@ TextureImporter:
         serializedVersion: 2
         x: 2
         y: 1
-        width: 15
+        width: 16
         height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -443,7 +443,7 @@ TextureImporter:
         serializedVersion: 2
         x: 35
         y: 1
-        width: 15
+        width: 16
         height: 21
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
