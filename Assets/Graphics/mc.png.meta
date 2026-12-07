@@ -11,6 +11,39 @@ TextureImporter:
   - first:
       213: -3487666469850435601
     second: mc_2
+  - first:
+      213: -6981000097874865470
+    second: mc_3
+  - first:
+      213: 358929648126074423
+    second: mc_4
+  - first:
+      213: -4536730062451840219
+    second: mc_5
+  - first:
+      213: -6860889700566604295
+    second: mc_6
+  - first:
+      213: -770018906082048757
+    second: mc_7
+  - first:
+      213: 2437591682037102457
+    second: mc_8
+  - first:
+      213: -3964899119344600469
+    second: mc_9
+  - first:
+      213: 4203728666292411005
+    second: mc_10
+  - first:
+      213: -7982440822634755170
+    second: mc_11
+  - first:
+      213: -2859817576951585342
+    second: mc_12
+  - first:
+      213: -4372546838715572598
+    second: mc_13
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -119,11 +152,11 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: walk
+      name: walk front 1
       rect:
         serializedVersion: 2
-        x: 2
-        y: 1
+        x: 3
+        y: 67
         width: 16
         height: 21
       alignment: 0
@@ -144,8 +177,8 @@ TextureImporter:
       name: stand
       rect:
         serializedVersion: 2
-        x: 18
-        y: 1
+        x: 19
+        y: 67
         width: 16
         height: 21
       alignment: 0
@@ -163,11 +196,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: walk2
+      name: walk front 2
       rect:
         serializedVersion: 2
-        x: 34
-        y: 1
+        x: 35
+        y: 67
         width: 16
         height: 21
       alignment: 0
@@ -184,11 +217,253 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: look front walk side
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 67
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c2933dd5618e1f90800000000000000
+      internalID: -6981000097874865470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: look front walk side 2
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 67
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e19effc9c2bf400800000000000000
+      internalID: 358929648126074423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: side L
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 45
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52be8b97b0c4a01c0800000000000000
+      internalID: -4536730062451840219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: side walking L
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 45
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f5679afa2939c0a0800000000000000
+      internalID: -6860889700566604295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: side walking2 L
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 45
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0505a872e75055f0800000000000000
+      internalID: -770018906082048757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: side R
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 23
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977b44b48b014d120800000000000000
+      internalID: 2437591682037102457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: side walk R
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 23
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ab4350249d9f8c0800000000000000
+      internalID: -3964899119344600469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: side walk R 2
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 23
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a5c7e13f4a65a30800000000000000
+      internalID: 4203728666292411005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: back walk 1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b47465d5ca83190800000000000000
+      internalID: -7982440822634755170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: back
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c5e163d013ef48d0800000000000000
+      internalID: -2859817576951585342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: backwalk2
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ed99221d79153c0800000000000000
+      internalID: -4372546838715572598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 7c421cd89e943164cb933e0fc37fb63d
+    spriteID: 3fa39b7109ad72b42a5c557c1f291a8a
     internalID: 0
     vertices: []
     indices: 
@@ -198,9 +473,21 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      back: -2859817576951585342
+      back walk 1: -7982440822634755170
+      backwalk2: -4372546838715572598
+      look front walk side: -6981000097874865470
+      look front walk side 2: 358929648126074423
+      look front walk sidelook front walk side: 358929648126074423
+      side L: -4536730062451840219
+      side R: 2437591682037102457
+      side walk R: -3964899119344600469
+      side walk R 2: 4203728666292411005
+      side walking L: -6860889700566604295
+      side walking2 L: -770018906082048757
       stand: 5579949240760156496
-      walk: 3804419739914296938
-      walk2: -3487666469850435601
+      walk front 1: 3804419739914296938
+      walk front 2: -3487666469850435601
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
