@@ -1657,7 +1657,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53582f59e2520f644b3a2c94e0ec12b8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  equippedWeapon: {fileID: 11400000, guid: 737c71f80add4da499a417baed0afbfd, type: 2}
+  equippedWeapon: {fileID: 11400000, guid: d7a758dda1a624c4a94070f5e2d8f7e2, type: 2}
 --- !u!95 &677654565
 Animator:
   serializedVersion: 7
