@@ -778,7 +778,7 @@ AnimatorStateMachine:
     m_Position: {x: -430, y: 620, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8559889837037884872}
-    m_Position: {x: -100, y: -20, z: 0}
+    m_Position: {x: 80, y: -90, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -980080474971711766}
     m_Position: {x: 220, y: 490, z: 0}
@@ -808,7 +808,7 @@ AnimatorStateMachine:
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
-  m_AnyStatePosition: {x: 60, y: -90, z: 0}
+  m_AnyStatePosition: {x: 150, y: -200, z: 0}
   m_EntryPosition: {x: -330, y: -30, z: 0}
   m_ExitPosition: {x: 800, y: 120, z: 0}
   m_ParentStateMachinePosition: {x: 800, y: 20, z: 0}
