@@ -44,12 +44,12 @@ public class EntityStatsVisuals : MonoBehaviour
         }
     }
 
-    private void Update()
+    private void LateUpdate()
     {
         if(entityTarget != null && Camera.main != null)
         {
-            Vector3 targetScreenPosition = Camera.main.WorldToScreenPoint(entityTarget.position);
-            rectTransform.position = targetScreenPosition + entityOffset;
+            Vector3 targetScreenPosition = Camera.main.WorldToScreenPoint(entityTarget.position + entityOffset);
+            rectTransform.position = targetScreenPosition;
         }
     }
 

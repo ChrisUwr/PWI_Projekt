@@ -7,7 +7,14 @@ public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private Weapon equippedWeapon;
 
+    private EntityStatusEffects entityStatusEffects;
+
     private bool isAttacking = false;
+
+    private void Awake()
+    {
+        entityStatusEffects = GetComponent<EntityStatusEffects>();
+    }
 
     private void Start()
     {
@@ -63,7 +70,12 @@ public class PlayerAttack : MonoBehaviour
                     Debug.LogError("No Ownership component attached to object.");
                 }
 
-                yield return new WaitForSeconds(equippedWeapon.AttackOffset);
+                float attackOffset = Utils.Recip(Utils.GetModifiedStatValue(
+                    entityStatusEffects, 
+                    EntityStatusEffects.StatusEffect.AttackSpeed, 
+                    Utils.Recip(equippedWeapon.AttackOffset)));
+
+                yield return new WaitForSeconds(attackOffset);
             }
         }
     }

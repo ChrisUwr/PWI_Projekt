@@ -1374,7 +1374,7 @@ MonoBehaviour:
   IgnoreTimeScale: 0
   WorldUpOverride: {fileID: 0}
   ChannelMask: -1
-  UpdateMethod: 2
+  UpdateMethod: 1
   BlendUpdateMethod: 1
   LensModeOverride:
     Enabled: 0
@@ -1522,6 +1522,7 @@ GameObject:
   - component: {fileID: 677654560}
   - component: {fileID: 677654564}
   - component: {fileID: 677654566}
+  - component: {fileID: 677654567}
   - component: {fileID: 677654558}
   - component: {fileID: 677654563}
   - component: {fileID: 677654557}
@@ -1634,7 +1635,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c44defda9ce8054393b2408785dc913, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 2.5
+  _moveSpeed: 2.5
   turnTowardsMouse: 0
 --- !u!212 &677654561
 SpriteRenderer:
@@ -1798,6 +1799,33 @@ MonoBehaviour:
   health: 100
   statsVisualsEnabled: 1
   statsVisualsPrefab: {fileID: 6189508411928771945, guid: 3391b24d2ad35984c9eda64b57c07d74, type: 3}
+--- !u!114 &677654567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677654556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0824b08788d9c24f9fd30ed1eafbe4c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityStatusEffects
+  movementSpeedBoost:
+    BuffStrength: 0
+    DebuffStrength: 0
+  attackSpeedBoost:
+    BuffStrength: 0
+    DebuffStrength: 0
+  damageBoost:
+    BuffStrength: 0
+    DebuffStrength: 0
+  shieldBoost:
+    BuffStrength: 0
+    DebuffStrength: 0
+  passiveHealingBoost:
+    BuffStrength: 0
+    DebuffStrength: 0
 --- !u!1 &687372673
 GameObject:
   m_ObjectHideFlags: 0
