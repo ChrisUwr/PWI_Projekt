@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54576e5092c3f0342bafe29822371755, type: 3}
   m_Name: pistol
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
-  Icon: {fileID: 0}
+  Icon: {fileID: 8686415255885022116, guid: a5dfeb14143546c48971b62756ee2253, type: 3}
   Name: 
   Description: 
   Damage: 1
   AttackOffset: 0.5
   Projectile: {fileID: 6679786325455763994, guid: b50b4d8de70dd01479cff54fbe9724a0, type: 3}
+  AmmoCapacity: 0
+  AmmoItem: {fileID: 0}

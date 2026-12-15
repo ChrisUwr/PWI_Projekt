@@ -8,7 +8,9 @@ public class PlayerInventory : MonoBehaviour
     public int currentHotbarSlot;
 
     [SerializeField] private InventoryUI inventoryUI;
-
+    private void Start(){
+        inventoryUI.UpdateInventory(Inventory);
+    }
     public void OnInventory(InputAction.CallbackContext ctx)
     {
         if(ctx.performed)
@@ -21,7 +23,7 @@ public class PlayerInventory : MonoBehaviour
             if(Inventory[i] == null)
             {
                 Inventory[i] = item;
-                inventoryUI.RefreshUI(Inventory);
+                inventoryUI.UpdateInventory(Inventory);
                 return true;
             }
         }

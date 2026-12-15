@@ -22,7 +22,7 @@ public class InventoryUI : MonoBehaviour
         }
     }
 
-    private void UpdateInventory(Item[] items)
+    public void UpdateInventory(Item[] items)
     {
         for(int i = 0; i < items.Length; i++)
         {
@@ -31,9 +31,5 @@ public class InventoryUI : MonoBehaviour
                 slotIcons[i].sprite = items[i].Icon;
             }
         }
-    }
-    public void RefreshUI(Item[] items){
-        UpdateInventory(items);
-        
     }
 }
