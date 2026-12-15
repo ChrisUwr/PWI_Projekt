@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
-
-public abstract class Item : ScriptableObject
+[CreateAssetMenu(fileName = "MeleeWeapon", menuName = "Scriptable Objects/Items/Item")]
+public class Item : ScriptableObject
 {
     public Sprite Icon;
     public string Name;
