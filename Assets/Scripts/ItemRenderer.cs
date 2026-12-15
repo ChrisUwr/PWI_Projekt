@@ -12,7 +12,10 @@ public class ItemRenderer : MonoBehaviour, IInteractable
         sr.sprite=item.Icon;
     }
     public void Interact(){
+        PlayerInventory playerInventory=FindFirstObjectByType<PlayerInventory>();
+        if(playerInventory != null && playerInventory.AddItem(item))
+        {
         Destroy(gameObject);
-
+        }
     }
 }

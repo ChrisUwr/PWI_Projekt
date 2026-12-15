@@ -2923,7 +2923,23 @@ MonoBehaviour:
   - {fileID: 1731770474}
   - {fileID: 992333054}
   - {fileID: 1241050808}
-  slotIcons: []
+  slotIcons:
+  - {fileID: 346134086}
+  - {fileID: 2043441057}
+  - {fileID: 588142192}
+  - {fileID: 1335430363}
+  - {fileID: 1873827350}
+  - {fileID: 1928666535}
+  - {fileID: 775440494}
+  - {fileID: 1404987127}
+  - {fileID: 95620468}
+  - {fileID: 559921617}
+  - {fileID: 1866618675}
+  - {fileID: 261830659}
+  - {fileID: 2089490560}
+  - {fileID: 1590820904}
+  - {fileID: 1258645382}
+  - {fileID: 1158073524}
   isInventoryOpen: 0
 --- !u!1 &1130646691
 GameObject:

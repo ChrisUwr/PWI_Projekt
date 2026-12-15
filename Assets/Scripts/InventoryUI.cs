@@ -32,4 +32,8 @@ public class InventoryUI : MonoBehaviour
             }
         }
     }
+    public void RefreshUI(Item[] items){
+        UpdateInventory(items);
+        
+    }
 }

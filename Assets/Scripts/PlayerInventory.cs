@@ -16,4 +16,15 @@ public class PlayerInventory : MonoBehaviour
             inventoryUI.ToggleInventory();
         }
     }
+    public bool AddItem(Item item){
+        for(int i = 0; i < Inventory.Length; i++){
+            if(Inventory[i] == null)
+            {
+                Inventory[i] = item;
+                inventoryUI.RefreshUI(Inventory);
+                return true;
+            }
+        }
+        return false;
+    }
 }
