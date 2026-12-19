@@ -37,6 +37,7 @@ public class EntityStatsVisuals : MonoBehaviour
         if(canvas != null)
         {
             transform.SetParent(canvas.transform);
+            transform.SetAsFirstSibling();
         }
         else
         {

@@ -1,21 +1,30 @@
 using UnityEngine;
+
 [RequireComponent(typeof(SpriteRenderer))]
 public class ItemRenderer : MonoBehaviour, IInteractable
 {
-   [SerializeField] private Item item;
+   public Item item;
+
     private SpriteRenderer sr;
 
-    private void Awake(){
-        sr=GetComponent<SpriteRenderer>();
+    private PlayerInventory playerInventory;
+
+    private void Awake()
+    {
+        sr = GetComponent<SpriteRenderer>();
+
+        playerInventory = FindFirstObjectByType<PlayerInventory>();
     }
-    private void Start(){
-        sr.sprite=item.Icon;
+    private void Start()
+    {
+        sr.sprite = item.Icon;
     }
-    public void Interact(){
-        PlayerInventory playerInventory=FindFirstObjectByType<PlayerInventory>();
-        if(playerInventory != null && playerInventory.AddItem(item))
+
+    public void Interact()
+    {
+        if(playerInventory != null && !playerInventory.isFull && playerInventory.TryAddItem(item))
         {
-        Destroy(gameObject);
+            Destroy(gameObject);
         }
     }
 }

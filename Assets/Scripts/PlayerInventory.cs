@@ -3,21 +3,34 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 
 [RequireComponent(typeof(PlayerAttack))]
+[RequireComponent(typeof(PlayerMovement))]
 public class PlayerInventory : MonoBehaviour
 {
     [Header("Inventory Properties")]
+    [SerializeField] private float dropRange;
     public Item[] Inventory;
     [ReadOnly] public int currentHotbarSlot;
     [ReadOnly] public bool isMouseOverInventory;
 
+    public bool isFull { get {
+            for(int i = 0; i < Inventory.Length; i++)
+                if(Inventory[i] == null)
+                    return false;
+            return true;
+        }
+    }
+
     [Header("References")]
+    [SerializeField] private GameObject itemPrefab;
     [SerializeField] private InventoryUI inventoryUI;
     
     private PlayerAttack playerAttack;
+    private PlayerMovement playerMovement;
 
     private void Awake()
     {
         playerAttack = GetComponent<PlayerAttack>();
+        playerMovement = GetComponent<PlayerMovement>();
     }
 
     private void Start()
@@ -54,6 +67,31 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
+    public void DropItem(int id)
+    {
+        if(itemPrefab == null)
+        {
+            Debug.LogError("No item prefab attached.");
+            return;
+        }
+
+        Vector2 dropVector = (Vector2)transform.position + playerMovement.FacingDirection * dropRange;
+        GameObject droppedItem = Instantiate(itemPrefab, dropVector, Quaternion.identity);
+        ItemRenderer renderer = droppedItem.GetComponent<ItemRenderer>();
+
+        if(renderer == null)
+        {
+            Debug.LogError("No ItemRenderer attached.");
+            return;
+        }
+
+        renderer.item = Inventory[id];
+
+        Inventory[id] = null;
+        playerAttack.SetEquippedWeapon(Inventory[currentHotbarSlot]);
+        inventoryUI.UpdateInventory(Inventory);
+    }
+
     public void SwapItems(int id1, int id2)
     {
         Item temp = Inventory[id1];
@@ -63,7 +101,7 @@ public class PlayerInventory : MonoBehaviour
         inventoryUI.UpdateInventory(Inventory);
     }
 
-    public bool AddItem(Item item)
+    public bool TryAddItem(Item item)
     {
         for(int i = 0; i < Inventory.Length; i++)
         {

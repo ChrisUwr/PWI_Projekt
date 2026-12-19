@@ -17,6 +17,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float _moveSpeed = 1f;
     [SerializeField] private bool turnTowardsMouse = false;
 
+    private Vector2 _facingDirection;
+    public Vector2 FacingDirection { get => _facingDirection; private set => _facingDirection = value; }
+
     private float moveSpeed { 
         get => Utils.GetModifiedStatValue(entityStatusEffects, EntityStatusEffects.StatusEffect.MovementSpeed, _moveSpeed);
         set => _moveSpeed = value;
@@ -39,6 +42,9 @@ public class PlayerMovement : MonoBehaviour
 
         animator.SetInteger(MOVE_X, Mathf.RoundToInt(direction.x));
         animator.SetInteger(MOVE_Y, Mathf.RoundToInt(direction.y));
+
+        if(direction != Vector2.zero)
+            FacingDirection = direction;
     }
 
     private void FixedUpdate()

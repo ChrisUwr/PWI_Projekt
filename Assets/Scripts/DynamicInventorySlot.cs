@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 
 public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
 {
@@ -8,6 +9,7 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
     [SerializeField] private int slotId;
     [SerializeField] private Vector2 dragPositionOffset;
     [SerializeField, ReadOnly] private Vector2 startPosition;
+    [SerializeField, ReadOnly] private bool isMouseOver;
 
     [Header("References")]
     [SerializeField] private PlayerInventory playerInventory;
@@ -35,14 +37,26 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
         startParent = transform.parent;
     }
 
+    public void OnDropItem(InputAction.CallbackContext ctx)
+    {
+        if(ctx.performed && isMouseOver)
+        {
+            playerInventory.DropItem(slotId);
+        }
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
+        isMouseOver = true;
+
         if(playerInventory != null)
             playerInventory.isMouseOverInventory = true;
     }
 
     public void OnPointerExit(PointerEventData eventData)
     {
+        isMouseOver = false;
+
         if(playerInventory != null)
             playerInventory.isMouseOverInventory = false;
     }
