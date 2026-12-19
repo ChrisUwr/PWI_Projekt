@@ -8,12 +8,14 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private Weapon equippedWeapon;
 
     private EntityStatusEffects entityStatusEffects;
+    private PlayerInventory playerInventory;
 
     private bool isAttacking = false;
 
     private void Awake()
     {
         entityStatusEffects = GetComponent<EntityStatusEffects>();
+        playerInventory = GetComponent<PlayerInventory>();
     }
 
     private void Start()
@@ -23,7 +25,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext ctx)
     {
-        if(ctx.performed)
+        if(ctx.performed && (playerInventory == null || !playerInventory.isMouseOverInventory))
         {
             isAttacking = true;
         }
@@ -32,6 +34,11 @@ public class PlayerAttack : MonoBehaviour
         {
             isAttacking = false;
         }
+    }
+
+    public void SetEquippedWeapon(Item item)
+    {
+        equippedWeapon = (item is Weapon) ? (Weapon)item : null;
     }
 
     private IEnumerator AttackController()

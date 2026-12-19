@@ -31,6 +31,17 @@ public class Utils : MonoBehaviour
         return angle;
     }
 
+    public static Rect GetScreenRect(RectTransform rectTransform)
+    {
+        Vector3[] corners = new Vector3[4];
+        rectTransform.GetWorldCorners(corners);
+
+        Vector2 min = RectTransformUtility.WorldToScreenPoint(null, corners[0]);
+        Vector2 max = RectTransformUtility.WorldToScreenPoint(null, corners[2]);
+
+        return new Rect(min, max - min);
+    }
+
     public static GameObject[] FindGameObjectsWithTags(params string[] tags)
     {
         GameObject[] combined = new GameObject[0];
