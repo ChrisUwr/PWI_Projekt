@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EntityHealth : MonoBehaviour
+public class EntityHealth : MonoBehaviour, IDamageable
 {
     [Header("Entity Health Stats")]
     [SerializeField] private int maxHealth;
@@ -11,6 +11,26 @@ public class EntityHealth : MonoBehaviour
     [SerializeField] private GameObject statsVisualsPrefab;
 
     private EntityStatsVisuals statsVisuals;
+
+    public int Health => health;
+    public int MaxHealth => maxHealth;
+    public bool IsAlive => health > 0;
+
+    public void TakeDamage(int damage)
+    {
+        if (damage <= 0)
+            return;
+
+        health = Mathf.Max(0, health - damage);
+    }
+
+    public void Heal(int amount)
+    {
+        if (amount <= 0 || !IsAlive)
+            return;
+
+        health = Mathf.Min(maxHealth, health + amount);
+    }
 
     private void Start()
     {
