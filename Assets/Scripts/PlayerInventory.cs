@@ -36,6 +36,7 @@ public class PlayerInventory : MonoBehaviour
     private void Start()
     {
         inventoryUI.UpdateInventory(Inventory);
+        playerAttack.SetEquippedItem(Inventory[currentHotbarSlot]);
     }
 
     public void OnSetHotbar(InputAction.CallbackContext ctx, int i)
@@ -50,7 +51,7 @@ public class PlayerInventory : MonoBehaviour
         }
 
         currentHotbarSlot = i;
-        playerAttack.SetEquippedWeapon(Inventory[i]);
+        playerAttack.SetEquippedItem(Inventory[i]);
         inventoryUI.UpdateHotbarSlot(i);
     }
 
@@ -64,6 +65,16 @@ public class PlayerInventory : MonoBehaviour
         if(ctx.performed)
         {
             inventoryUI.ToggleInventory();
+        }
+    }
+
+    public void DiscardCurrentItem()
+    {
+        if(Inventory != null)
+        {
+            Inventory[currentHotbarSlot] = null;
+            playerAttack.SetEquippedItem(Inventory[currentHotbarSlot]);
+            inventoryUI.UpdateInventory(Inventory);
         }
     }
 
@@ -85,10 +96,10 @@ public class PlayerInventory : MonoBehaviour
             return;
         }
 
-        renderer.item = Inventory[id];
+        renderer.SetRenderedItem(Inventory[id]);
 
         Inventory[id] = null;
-        playerAttack.SetEquippedWeapon(Inventory[currentHotbarSlot]);
+        playerAttack.SetEquippedItem(Inventory[currentHotbarSlot]);
         inventoryUI.UpdateInventory(Inventory);
     }
 
@@ -97,7 +108,7 @@ public class PlayerInventory : MonoBehaviour
         Item temp = Inventory[id1];
         Inventory[id1] = Inventory[id2];
         Inventory[id2] = temp;
-        playerAttack.SetEquippedWeapon(Inventory[currentHotbarSlot]);
+        playerAttack.SetEquippedItem(Inventory[currentHotbarSlot]);
         inventoryUI.UpdateInventory(Inventory);
     }
 

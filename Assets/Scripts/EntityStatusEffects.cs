@@ -108,6 +108,11 @@ public class EntityStatusEffects : MonoBehaviour
         stats.ResetEffect();
     }
 
+    public void ApplyEffect(Potion potion)
+    {
+        ApplyEffect(potion.Effect, potion.EffectType, potion.Strength, potion.Duration);
+    }
+
     public void ApplyEffect(StatusEffect effect, StatusEffectType type, float strength, float duration)
     {
         StatusEffectStats stats = GetEffectReference(effect);

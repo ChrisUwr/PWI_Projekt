@@ -5,7 +5,7 @@ public class InventoryUI : MonoBehaviour
 {
     [SerializeField] private GameObject hotbar;
     [SerializeField] private GameObject[] inventoryRows;
-    [SerializeField] private Image[] slotIcons;
+    [SerializeField] private DynamicInventorySlot[] slotIcons;
     private RectTransform[] slotRectTransforms;
     [SerializeField] private RectTransform hotbarSlotRect;
     [SerializeField] private bool isInventoryOpen;
@@ -63,16 +63,19 @@ public class InventoryUI : MonoBehaviour
 
     public void UpdateInventory(Item[] items)
     {
-        for(int i = 0; i < items.Length; i++)
+        for (int i = 0; i < items.Length; i++)
         {
-            if(items[i] != null && items[i].Icon != null)
+            if (items[i] == null)
             {
-                slotIcons[i].enabled = true;
-                slotIcons[i].sprite = items[i].Icon;
+                slotIcons[i].UpdateSlotItem(null);
+            }
+            else if (items[i] is Potion potion)
+            {
+                slotIcons[i].UpdateSlotItem(potion.Icon, potion.SecondaryIcon, potion.Color);
             }
             else
             {
-                slotIcons[i].enabled = false;
+                slotIcons[i].UpdateSlotItem(items[i].Icon);
             }
         }
     }

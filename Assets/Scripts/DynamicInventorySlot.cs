@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
@@ -12,6 +13,8 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
     [SerializeField, ReadOnly] private bool isMouseOver;
 
     [Header("References")]
+    [SerializeField] private Image primaryImage;
+    [SerializeField] private Image secondaryImage;
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private InventoryUI inventoryUI;
 
@@ -35,6 +38,26 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
     {
         startPosition = rectTransform.anchoredPosition;
         startParent = transform.parent;
+    }
+
+    public void UpdateSlotItem(Sprite primarySprite, Sprite secondarySprite = null, Color? primarySpriteColor = null)
+    {
+        if(primaryImage != null)
+        {
+            primaryImage.enabled = primarySprite != null;
+            primaryImage.sprite = primarySprite;
+
+            if(primarySpriteColor.HasValue)
+                primaryImage.color = primarySpriteColor.Value;
+            else
+                primaryImage.color = Color.white;
+        }
+
+        if(secondaryImage != null)
+        {
+            secondaryImage.enabled = secondarySprite != null;
+            secondaryImage.sprite = secondarySprite;
+        }
     }
 
     public void OnDropItem(InputAction.CallbackContext ctx)
