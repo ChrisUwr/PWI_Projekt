@@ -4,19 +4,21 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 
-public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerEnterHandler, IPointerExitHandler
+[RequireComponent(typeof(PointerOverUIHandler))]
+public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     [Header("Inventory Properties")]
     [SerializeField] private int slotId;
     [SerializeField] private Vector2 dragPositionOffset;
     [SerializeField, ReadOnly] private Vector2 startPosition;
-    [SerializeField, ReadOnly] private bool isMouseOver;
 
     [Header("References")]
     [SerializeField] private Image primaryImage;
     [SerializeField] private Image secondaryImage;
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private InventoryUI inventoryUI;
+
+    private PointerOverUIHandler pointerOverUIHandler;
 
     private RectTransform rectTransform;
     private Transform startParent;
@@ -26,6 +28,7 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
     {
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
+        pointerOverUIHandler = GetComponent<PointerOverUIHandler>();
 
         if(playerInventory == null)
             playerInventory = FindFirstObjectByType<PlayerInventory>();
@@ -62,27 +65,12 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
 
     public void OnDropItem(InputAction.CallbackContext ctx)
     {
-        if(ctx.performed && isMouseOver)
+        if(ctx.performed && pointerOverUIHandler.isMouseOver)
         {
             playerInventory.DropItem(slotId);
         }
     }
 
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        isMouseOver = true;
-
-        if(playerInventory != null)
-            playerInventory.isMouseOverInventory = true;
-    }
-
-    public void OnPointerExit(PointerEventData eventData)
-    {
-        isMouseOver = false;
-
-        if(playerInventory != null)
-            playerInventory.isMouseOverInventory = false;
-    }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
@@ -96,7 +84,7 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
         dragPositionOffset = rectTransform.anchoredPosition - localPoint;
 
         // Unparent and set to to top of canvas
-        transform.SetParent(startParent.parent);
+        transform.SetParent(canvas.transform);
         transform.SetAsLastSibling();
     }
 

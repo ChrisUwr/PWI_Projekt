@@ -9,4 +9,6 @@ public class Potion : Item
     public float Duration;
     public float Strength;
     public Color Color;
+    public int Tier = 1;
+    public int Floor = 1;
 }

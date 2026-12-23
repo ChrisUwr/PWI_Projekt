@@ -8,6 +8,8 @@ public class PlayerInventory : MonoBehaviour
 {
     [Header("Inventory Properties")]
     [SerializeField] private float dropRange;
+    // Inventory: slots 0-15
+    // Crafting: slots 16-18
     public Item[] Inventory;
     [ReadOnly] public int currentHotbarSlot;
     [ReadOnly] public bool isMouseOverInventory;
@@ -26,6 +28,8 @@ public class PlayerInventory : MonoBehaviour
     
     private PlayerAttack playerAttack;
     private PlayerMovement playerMovement;
+
+    private const float DROP_BEHIND_PLAYER = -1f;
 
     private void Awake()
     {
@@ -68,6 +72,26 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
+    public Item[] GetCraftingItems()
+    {
+        return new Item[3] { Inventory[16], Inventory[17], Inventory[18] };
+    }
+
+    public void CraftItem(Item craftedItem)
+    {
+        Inventory[16] = null;
+        Inventory[17] = craftedItem;
+        Inventory[18] = null;
+        inventoryUI.UpdateInventory(Inventory);
+    }
+
+    public void DropAllCraftingItems()
+    {
+        DropItem(16, DROP_BEHIND_PLAYER);
+        DropItem(17, DROP_BEHIND_PLAYER);
+        DropItem(18, DROP_BEHIND_PLAYER);
+    }
+
     public void DiscardCurrentItem()
     {
         if(Inventory != null)
@@ -78,15 +102,18 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    public void DropItem(int id)
+    public void DropItem(int id, float dropDirectionMultiplier = 1f)
     {
+        if(Inventory[id] == null)
+            return;
+
         if(itemPrefab == null)
         {
             Debug.LogError("No item prefab attached.");
             return;
         }
 
-        Vector2 dropVector = (Vector2)transform.position + playerMovement.FacingDirection * dropRange;
+        Vector2 dropVector = (Vector2)transform.position + playerMovement.FacingDirection * dropRange * dropDirectionMultiplier;
         GameObject droppedItem = Instantiate(itemPrefab, dropVector, Quaternion.identity);
         ItemRenderer renderer = droppedItem.GetComponent<ItemRenderer>();
 
