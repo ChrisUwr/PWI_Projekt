@@ -3454,6 +3454,7 @@ GameObject:
   - component: {fileID: 677654564}
   - component: {fileID: 677654566}
   - component: {fileID: 677654567}
+  - component: {fileID: 677654570}
   - component: {fileID: 677654568}
   - component: {fileID: 677654569}
   - component: {fileID: 677654558}
@@ -4100,6 +4101,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b889fa6f2ae674275a85acd1288e3af9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractions
+--- !u!114 &677654570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677654556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8b94c6e5ce322b469821a15ddd206b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntitySpecialEffects
+  tickInterval: 1
+  poisonTimeLeft: 0
+  poisonDamagePerTick: 0
+  regenTimeLeft: 0
+  regenHealPerTick: 0
 --- !u!1 &686809061
 GameObject:
   m_ObjectHideFlags: 0

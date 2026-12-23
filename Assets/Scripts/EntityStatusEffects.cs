@@ -61,11 +61,7 @@ public class EntityStatusEffects : MonoBehaviour
         PassiveHealing
     }
 
-    // UNUSED - reserved for future expansion.
-    // SpecialEffect types will have their own ApplySpecialEffect() method,
-    // handling each effect individually through a switch statement.
-    // These effects go beyond ordinary stat modifications and may require
-    // additional properties, variables, or custom logic.
+    // Used in EntitySpecialEffects.cs
     public enum SpecialEffect
     {
         None,
