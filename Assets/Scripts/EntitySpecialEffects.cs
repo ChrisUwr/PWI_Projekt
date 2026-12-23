@@ -1,0 +1,119 @@
+using UnityEngine;
+
+[RequireComponent(typeof(EntityHealth))]
+public class EntitySpecialEffects : MonoBehaviour
+{
+    [Header("Settings")]
+    [Tooltip("Co ile sekund działa otrucie i regeneracja")]
+    [SerializeField] private float tickInterval = 1f;
+
+    [Header("Active effects (debug)")]
+    [SerializeField, ReadOnly] private float poisonTimeLeft;
+    [SerializeField, ReadOnly] private int poisonDamagePerTick;
+    [SerializeField, ReadOnly] private float regenTimeLeft;
+    [SerializeField, ReadOnly] private int regenHealPerTick;
+
+    private float poisonTickTimer;
+    private float regenTickTimer;
+
+    private EntityHealth entityHealth;
+
+    public bool IsPoisoned => poisonTimeLeft > 0f;
+    public bool IsRegenerating => regenTimeLeft > 0f;
+
+    private void Awake()
+    {
+        entityHealth = GetComponent<EntityHealth>();
+    }
+
+    public void ApplySpecialEffect(EntityStatusEffects.SpecialEffect effect, int strength, float duration)
+    {
+        switch (effect)
+        {
+            case EntityStatusEffects.SpecialEffect.Poison:
+                ApplyPoison(strength, duration);
+                break;
+            case EntityStatusEffects.SpecialEffect.Healing:
+                ApplyRegeneration(strength, duration);
+                break;
+            case EntityStatusEffects.SpecialEffect.InstantDamage:
+                entityHealth.TakeDamage(strength);
+                break;
+            case EntityStatusEffects.SpecialEffect.InstantHealth:
+                entityHealth.Heal(strength);
+                break;
+        }
+    }
+
+    public void ApplyPoison(int damagePerTick, float duration)
+    {
+        // Słabsza trucizna nie nadpisuje mocniejszej, tak jak w EntityStatusEffects
+        if (IsPoisoned && damagePerTick < poisonDamagePerTick)
+            return;
+
+        poisonDamagePerTick = damagePerTick;
+        poisonTimeLeft = duration;
+        poisonTickTimer = 0f;
+    }
+
+    public void ApplyRegeneration(int healPerTick, float duration)
+    {
+        if (IsRegenerating && healPerTick < regenHealPerTick)
+            return;
+
+        regenHealPerTick = healPerTick;
+        regenTimeLeft = duration;
+        regenTickTimer = 0f;
+    }
+
+    public void ClearAll()
+    {
+        poisonTimeLeft = 0f;
+        regenTimeLeft = 0f;
+        poisonTickTimer = 0f;
+        regenTickTimer = 0f;
+    }
+
+    private void Update()
+    {
+        float dt = Time.deltaTime;
+
+        if (IsPoisoned)
+        {
+            poisonTimeLeft -= dt;
+            poisonTickTimer += dt;
+            while (poisonTickTimer >= tickInterval)
+            {
+                poisonTickTimer -= tickInterval;
+                entityHealth.TakeDamage(poisonDamagePerTick);
+            }
+            if (poisonTimeLeft <= 0f)
+            {
+                poisonTimeLeft = 0f;
+                poisonTickTimer = 0f;
+            }
+        }
+
+        if (IsRegenerating)
+        {
+            regenTimeLeft -= dt;
+            regenTickTimer += dt;
+            while (regenTickTimer >= tickInterval)
+            {
+                regenTickTimer -= tickInterval;
+                entityHealth.Heal(regenHealPerTick);
+            }
+            if (regenTimeLeft <= 0f)
+            {
+                regenTimeLeft = 0f;
+                regenTickTimer = 0f;
+            }
+        }
+    }
+
+    [ContextMenu("Test: poison 2 dmg/s for 5 s")]
+    private void TestPoison() => ApplyPoison(2, 5f);
+
+    [ContextMenu("Test: regeneration 3 hp/s for 4 s")]
+    private void TestRegen() => ApplyRegeneration(3, 4f);
+}
