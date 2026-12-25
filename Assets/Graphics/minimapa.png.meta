@@ -90,7 +90,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 20
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -152,20 +152,26 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: minimapa_0
+      name: floor_corner_top_left
       rect:
         serializedVersion: 2
-        x: 82
-        y: 139
-        width: 23
-        height: 23
+        x: 83
+        y: 140
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -5.5, y: 1.5}
+        - {x: 10.5, y: 1.5}
+        - {x: 10.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: -10.5}
+        - {x: -5.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: b89737d116b7fb4c0800000000000000
       internalID: -4269558264687789685
@@ -174,20 +180,24 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_1
+      name: floor_edge_top
       rect:
         serializedVersion: 2
-        x: 112
-        y: 139
-        width: 23
-        height: 23
+        x: 113
+        y: 140
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: 1.5}
+        - {x: 10.5, y: 1.5}
+      tessellationDetail: 0
       bones: []
       spriteID: e7d1cd0b4d98590b0800000000000000
       internalID: -5722516204911059586
@@ -196,20 +206,26 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_2
+      name: floor_corner_top_right
       rect:
         serializedVersion: 2
-        x: 144
-        y: 139
-        width: 23
-        height: 23
+        x: 145
+        y: 140
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: 1.5}
+        - {x: 5.5, y: 1.5}
+        - {x: 5.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: d109ea10e534c7c90800000000000000
       internalID: -7170782435646468067
@@ -218,20 +234,24 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_3
+      name: floor_edge_left
       rect:
         serializedVersion: 2
-        x: 82
-        y: 111
-        width: 23
-        height: 23
+        x: 83
+        y: 112
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: -5.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: -10.5}
+        - {x: -5.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: 9d68c2aae406875e0800000000000000
       internalID: -1911672150840015143
@@ -240,20 +260,20 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_4
+      name: floor_middle
       rect:
         serializedVersion: 2
-        x: 112
-        y: 111
-        width: 23
-        height: 23
+        x: 113
+        y: 112
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 93534b820cf47fd70800000000000000
       internalID: 9076811260723737913
@@ -262,20 +282,24 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_5
+      name: floor_edge_right
       rect:
         serializedVersion: 2
-        x: 144
-        y: 111
-        width: 23
-        height: 23
+        x: 145
+        y: 112
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: 5.5, y: 10.5}
+        - {x: 5.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: eae8f61d2032ac7e0800000000000000
       internalID: -1744543410641989970
@@ -284,20 +308,20 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_6
+      name: floor_middle_blood
       rect:
         serializedVersion: 2
-        x: 177
-        y: 111
-        width: 23
-        height: 23
+        x: 178
+        y: 112
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: d9bf4ec1e52500b20800000000000000
       internalID: 3098567107796073373
@@ -306,20 +330,20 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_7
+      name: floor_middle_crack
       rect:
         serializedVersion: 2
-        x: 206
-        y: 111
-        width: 23
-        height: 23
+        x: 207
+        y: 112
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: d94db190f260e4860800000000000000
       internalID: 7515951627213984925
@@ -328,20 +352,26 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_8
+      name: floor_corner_bottom_left
       rect:
         serializedVersion: 2
-        x: 82
-        y: 83
-        width: 23
-        height: 23
+        x: 83
+        y: 84
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 10.5, y: -1.5}
+        - {x: -5.5, y: -1.5}
+        - {x: -5.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: 3aee47f62973b2090800000000000000
       internalID: -8058286006174683485
@@ -350,20 +380,24 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_9
+      name: floor_edge_bottom
       rect:
         serializedVersion: 2
-        x: 112
-        y: 83
-        width: 23
-        height: 23
+        x: 113
+        y: 84
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 10.5, y: -1.5}
+        - {x: -10.5, y: -1.5}
+        - {x: -10.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: 1da24445cadc159c0800000000000000
       internalID: -3940142058940650799
@@ -372,20 +406,26 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_10
+      name: floor_corner_bottom_right
       rect:
         serializedVersion: 2
-        x: 144
-        y: 83
-        width: 23
-        height: 23
+        x: 145
+        y: 84
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: 5.5, y: 10.5}
+        - {x: 5.5, y: -1.5}
+        - {x: -10.5, y: -1.5}
+        - {x: -10.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
       bones: []
       spriteID: 55acdb96619825840800000000000000
       internalID: 5211378448177416789
@@ -394,20 +434,20 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_11
+      name: floor_middle_goo
       rect:
         serializedVersion: 2
-        x: 177
-        y: 83
-        width: 23
-        height: 23
+        x: 178
+        y: 84
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: d3a6a65011c108bb0800000000000000
       internalID: -4935914332167181763
@@ -416,20 +456,20 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_12
+      name: wall
       rect:
         serializedVersion: 2
-        x: 82
-        y: 56
-        width: 23
-        height: 23
+        x: 83
+        y: 57
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 601ddb1cd5f380ee0800000000000000
       internalID: -1294715220954066682
@@ -438,20 +478,20 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: minimapa_13
+      name: wall_torch
       rect:
         serializedVersion: 2
-        x: 112
-        y: 56
-        width: 23
-        height: 23
+        x: 113
+        y: 57
+        width: 21
+        height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
       spriteID: 6458c0b0ab152d1a0800000000000000
       internalID: -6786271829002779322
@@ -463,7 +503,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a726f8cd95169a04cb5d5eccb5266656
     internalID: 0
     vertices: []
     indices: 
@@ -473,20 +513,20 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      minimapa_0: -4269558264687789685
-      minimapa_1: -5722516204911059586
-      minimapa_10: 5211378448177416789
-      minimapa_11: -4935914332167181763
-      minimapa_12: -1294715220954066682
-      minimapa_13: -6786271829002779322
-      minimapa_2: -7170782435646468067
-      minimapa_3: -1911672150840015143
-      minimapa_4: 9076811260723737913
-      minimapa_5: -1744543410641989970
-      minimapa_6: 3098567107796073373
-      minimapa_7: 7515951627213984925
-      minimapa_8: -8058286006174683485
-      minimapa_9: -3940142058940650799
+      floor_corner_bottom_left: -8058286006174683485
+      floor_corner_bottom_right: 5211378448177416789
+      floor_corner_top_left: -4269558264687789685
+      floor_corner_top_right: -7170782435646468067
+      floor_edge_bottom: -3940142058940650799
+      floor_edge_left: -1911672150840015143
+      floor_edge_right: -1744543410641989970
+      floor_edge_top: -5722516204911059586
+      floor_middle: 9076811260723737913
+      floor_middle_blood: 3098567107796073373
+      floor_middle_crack: 7515951627213984925
+      floor_middle_goo: -4935914332167181763
+      wall: -1294715220954066682
+      wall_torch: -6786271829002779322
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
