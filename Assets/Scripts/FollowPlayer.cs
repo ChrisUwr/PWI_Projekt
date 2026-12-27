@@ -15,6 +15,14 @@ public class FollowPlayer : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float predictionTime = 0.3f;
     [SerializeField, Min(0f)] private float maxPredictionDistance = 1f;
 
+    [Header("Wygląd zombie")]
+    [Tooltip("Wskaż Sprite Renderer postaci. Puste pole włącza automatyczne wyszukiwanie.")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [Tooltip("Zaznacz, jeśli oryginalny sprite bez Flip X patrzy w prawo.")]
+    [SerializeField] private bool facingRight = true;
+    private bool flipX;
+
+    [Header("Diagnostyka")]
     [SerializeField, TextArea] private string status;
     public bool IsChasing { get; private set; }
 
@@ -35,6 +43,22 @@ public class FollowPlayer : MonoBehaviour
     {
         agent = GetComponent<NavMeshAgent>();
         vision = GetComponent<FieldOfView>();
+
+        if (spriteRenderer == null)
+        {
+            foreach (SpriteRenderer candidate in GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                if (!candidate.enabled) continue;
+                spriteRenderer = candidate;
+                break;
+            }
+        }
+
+        if (spriteRenderer != null)
+            flipX = spriteRenderer.flipX;
+        else
+            Debug.LogWarning("W Follow Player przypisz Sprite Renderer zombie.", this);
+
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.speed = speed;
@@ -81,7 +105,7 @@ public class FollowPlayer : MonoBehaviour
 
         if (visible)
         {
-            // Tylko przy kontakcie wzrokowym aktualizujemy cel na bieżąco.
+            
             Vector3 position = player.position;
             position.z = agent.nextPosition.z;
             float elapsed = Time.time - lastContact;
@@ -105,7 +129,6 @@ public class FollowPlayer : MonoBehaviour
         bool justLostSight = wasVisible;
         wasVisible = false;
 
-        // Jedno zgłoszenie przy wejściu w zasięg. Bez aktualizacji za ścianą.
         if (enteredRange && !requireFirstSight && !IsChasing && memoryTime > 0f)
         {
             lastKnown = player.position;
@@ -132,7 +155,6 @@ public class FollowPlayer : MonoBehaviour
 
         if (justLostSight)
         {
-            // Po utracie widoku idziemy do ostatniej obserwacji, także zza rogu.
             MoveTo(lastKnown, 0.03f, true, "Idę do ostatniej widzianej pozycji.");
             return;
         }
@@ -147,7 +169,7 @@ public class FollowPlayer : MonoBehaviour
             return;
         }
 
-        // Po dojściu do rogu można wykonać najwyżej jeden krótki krok.
+        
         Vector2 step = Vector2.ClampMagnitude(observedVelocity * predictionTime, maxPredictionDistance);
         if (!checkingDirection && step.sqrMagnitude > Arrival * Arrival)
         {
@@ -164,12 +186,30 @@ public class FollowPlayer : MonoBehaviour
         StopChasing("Zgubiłem gracza.");
     }
 
+   
+    private void LateUpdate()
+    {
+        if (spriteRenderer == null || agent == null ||
+            !agent.isActiveAndEnabled || !agent.isOnNavMesh)
+            return;
+
+        float movementX = agent.velocity.x;
+
+        if (movementX > 0.01f)
+            flipX = !facingRight;
+        else if (movementX < -0.01f)
+            flipX = facingRight;
+
+      
+        spriteRenderer.flipX = flipX;
+    }
+
     private void MoveTo(Vector3 point, float stopAt, bool newTarget, string message)
     {
         agent.stoppingDistance = stopAt;
         if (agent.isStopped) agent.isStopped = false;
 
-        // Pierwszy cel wysyłamy od razu. Nie przerywamy obliczania tej samej drogi.
+        
         if (newTarget || !IsChasing || (!agent.pathPending && Time.time >= nextRepath &&
             (!agent.hasPath || agent.isPathStale || Vector2.Distance(destination, point) > 0.01f)))
         {
