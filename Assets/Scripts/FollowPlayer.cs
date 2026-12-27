@@ -22,15 +22,11 @@ public class FollowPlayer : MonoBehaviour
     private bool flipX;
     private float turnTime;
 
-    [Header("Diagnostyka")]
-    [SerializeField] private bool logMotion;
-    private Vector2 previousPosition;
-    private bool sampled;
-    private float duration;
-    private int samples, stationary, jumps, flips, routes;
     [SerializeField, TextArea] private string status;
     public bool IsChasing { get; private set; }
 
+    private ZombieSteps steps;
+    private bool heldForStep;
     private NavMeshAgent agent;
     private FieldOfView vision;
     private Transform trackedPlayer;
@@ -47,6 +43,8 @@ public class FollowPlayer : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        steps = GetComponentInChildren<ZombieSteps>(true);
+        if (steps == null) Debug.LogWarning("Brak ZombieSteps na przeciwniku lub jego dzieciach. Ruch ciągły.", this);
         vision = GetComponent<FieldOfView>();
         if (spriteRenderer == null)
         {
@@ -72,8 +70,6 @@ public class FollowPlayer : MonoBehaviour
     private void OnEnable()
     {
         turnTime = 0f;
-        sampled = false;
-        ResetStats();
         trackedPlayer = null;
         ResetMemory();
     }
@@ -112,7 +108,6 @@ public class FollowPlayer : MonoBehaviour
 
         if (visible)
         {
-            // Tylko przy kontakcie wzrokowym aktualizujemy cel na bieżąco.
             Vector3 position = player.position;
             position.z = agent.nextPosition.z;
             float elapsed = Time.time - lastContact;
@@ -136,7 +131,6 @@ public class FollowPlayer : MonoBehaviour
         bool justLostSight = wasVisible;
         wasVisible = false;
 
-        // Jedno zgłoszenie przy wejściu w zasięg. Bez aktualizacji za ścianą.
         if (enteredRange && !requireFirstSight && !IsChasing && memoryTime > 0f)
         {
             lastKnown = player.position;
@@ -163,7 +157,6 @@ public class FollowPlayer : MonoBehaviour
 
         if (justLostSight)
         {
-            // Po utracie widoku idziemy do ostatniej obserwacji, także zza rogu.
             MoveTo(lastKnown, 0.03f, true, "Idę do ostatniej widzianej pozycji.");
             return;
         }
@@ -173,12 +166,11 @@ public class FollowPlayer : MonoBehaviour
         {
             if (!agent.hasPath || agent.pathStatus == NavMeshPathStatus.PathInvalid)
                 StopChasing("Brak drogi do zapamiętanego punktu.");
-            else if (agent.isStopped)
+            else if (!UsesSteps && agent.isStopped)
                 agent.isStopped = false;
             return;
         }
 
-        // Po dojściu do rogu można wykonać najwyżej jeden krótki krok.
         Vector2 step = Vector2.ClampMagnitude(observedVelocity * predictionTime, maxPredictionDistance);
         if (!checkingDirection && step.sqrMagnitude > Arrival * Arrival)
         {
@@ -195,19 +187,38 @@ public class FollowPlayer : MonoBehaviour
         StopChasing("Zgubiłem gracza.");
     }
 
+    private bool UsesSteps => steps != null && steps.isActiveAndEnabled;
+
+    private void ReleaseStep()
+    {
+        if (heldForStep && agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
+            agent.isStopped = false;
+        heldForStep = false;
+    }
+
     private void LateUpdate()
     {
         if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh)
         {
-            sampled = false;
             turnTime = 0f;
             return;
+        }
+
+        if (UsesSteps && IsChasing)
+        {
+            heldForStep = !steps.CanAdvance(agent.hasPath);
+            if (agent.isStopped != heldForStep)
+                agent.isStopped = heldForStep;
+        }
+        else
+        {
+            ReleaseStep();
+            if (steps != null) steps.ClearStep();
         }
 
         Vector2 velocity = agent.velocity;
         if (spriteRenderer != null)
         {
-            // Pomijamy drobne ruchy na boki podczas marszu w pionie.
             float threshold = Mathf.Max(0.01f, velocity.magnitude * 0.1f);
             bool desired = velocity.x > 0f ? !facingRight : facingRight;
             if (Mathf.Abs(velocity.x) <= threshold || desired == flipX)
@@ -219,54 +230,18 @@ public class FollowPlayer : MonoBehaviour
                 {
                     flipX = desired;
                     turnTime = 0f;
-                    if (logMotion) flips++;
                 }
             }
             if (spriteRenderer.flipX != flipX)
                 spriteRenderer.flipX = flipX;
         }
-
-        if (logMotion)
-            MeasureMotion(velocity.magnitude);
-        else if (sampled)
-        {
-            sampled = false;
-            ResetStats();
-        }
-    }
-
-    private void MeasureMotion(float currentSpeed)
-    {
-        Vector2 position = transform.position;
-        float dt = Time.deltaTime;
-        if (sampled && dt > 0f && currentSpeed > 0.1f)
-        {
-            float distance = Vector2.Distance(position, previousPosition);
-            float expected = currentSpeed * dt;
-            samples++;
-            if (distance < expected * 0.1f) stationary++;
-            if (distance > expected * 2f) jumps++;
-        }
-        previousPosition = position;
-        sampled = true;
-        duration += Time.unscaledDeltaTime;
-        if (duration < 3f) return;
-        if (samples > 0)
-            Debug.Log($"[Ruch] {name} | klatki ruchu: {samples} | poniżej 10% kroku: {stationary} | ponad 200% kroku: {jumps} | zmiany Flip X: {flips} | wysłane cele: {routes}", this);
-        ResetStats();
-    }
-
-    private void ResetStats()
-    {
-        duration = 0f;
-        samples = stationary = jumps = flips = routes = 0;
     }
 
     private void MoveTo(Vector3 point, float stopAt, bool newTarget, string message)
     {
         if (agent.stoppingDistance != stopAt)
             agent.stoppingDistance = stopAt;
-        if (agent.isStopped) agent.isStopped = false;
+        if (!UsesSteps && agent.isStopped) agent.isStopped = false;
 
         bool changed = Vector2.Distance(destination, point) > 0.01f;
         bool needsPath = !agent.hasPath && !agent.pathPending &&
@@ -281,7 +256,6 @@ public class FollowPlayer : MonoBehaviour
                 StopChasing("NavMesh nie przyjął celu.");
                 return;
             }
-            if (logMotion) routes++;
             destination = point;
             nextRepath = Time.time + repathInterval;
         }
@@ -320,6 +294,8 @@ public class FollowPlayer : MonoBehaviour
     private void OnDisable()
     {
         StopChasing("Skrypt wyłączony.");
+        ReleaseStep();
+        if (steps != null) steps.ClearStep();
     }
 
     [ContextMenu("Sprawdź pościg")]
