@@ -5,7 +5,7 @@ using UnityEngine.AI;
 [RequireComponent(typeof(FieldOfView))]
 public class FollowPlayer : MonoBehaviour
 {
-    [SerializeField, Min(0.01f)] private float speed = 3f;
+    private EnemyStats stats;
     [SerializeField, Min(0f)] private float stoppingDistance = 1f;
     [SerializeField, Min(0.05f)] private float repathInterval = 0.15f;
 
@@ -21,12 +21,22 @@ public class FollowPlayer : MonoBehaviour
     [SerializeField, Min(0f)] private float flipDelay = 0.06f;
     private bool flipX;
     private float turnTime;
+    private ZombieSteps steps;
+    private bool heldForStep;
+    private AttackSlots slots;
+    private float nextSlotCheck;
+    private Vector3 slotPoint;
+    private bool reserved;
+    private bool front;
+    private bool holding;
+    private float holdRadius;
+    private Vector3 slotOffset;
+    private const float SlotStop = 0.04f;
+    public bool IsInAttackPosition { get; private set; }
 
     [SerializeField, TextArea] private string status;
     public bool IsChasing { get; private set; }
 
-    private ZombieSteps steps;
-    private bool heldForStep;
     private NavMeshAgent agent;
     private FieldOfView vision;
     private Transform trackedPlayer;
@@ -42,40 +52,37 @@ public class FollowPlayer : MonoBehaviour
 
     private void Awake()
     {
+        stats =  GetComponent<EnemyStats>();
         agent = GetComponent<NavMeshAgent>();
-        steps = GetComponentInChildren<ZombieSteps>(true);
-        if (steps == null) Debug.LogWarning("Brak ZombieSteps na przeciwniku lub jego dzieciach. Ruch ciągły.", this);
         vision = GetComponent<FieldOfView>();
+        steps = GetComponentInChildren<ZombieSteps>(true);
         if (spriteRenderer == null)
         {
-            foreach (SpriteRenderer candidate in GetComponentsInChildren<SpriteRenderer>(true))
+            foreach (var candidate in GetComponentsInChildren<SpriteRenderer>(true))
             {
                 if (!candidate.enabled) continue;
                 spriteRenderer = candidate;
                 break;
             }
         }
-
-        if (spriteRenderer != null)
-            flipX = spriteRenderer.flipX;
-        else
-            Debug.LogWarning("W Follow Player przypisz Sprite Renderer zombie.", this);
-
+        if (spriteRenderer != null) flipX = spriteRenderer.flipX;
+        if (agent.obstacleAvoidanceType == ObstacleAvoidanceType.NoObstacleAvoidance)
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.GoodQualityObstacleAvoidance;
         agent.updateRotation = false;
         agent.updateUpAxis = false;
-        agent.speed = speed;
+        agent.speed = stats.Data.MoveSpeed;
         agent.stoppingDistance = stoppingDistance;
     }
 
     private void OnEnable()
     {
-        turnTime = 0f;
         trackedPlayer = null;
         ResetMemory();
     }
 
     private void Update()
     {
+        IsInAttackPosition = false;
         SightGrid grid = vision != null ? vision.Grid : null;
         Transform player = grid != null ? grid.Player : null;
         bool visible = vision != null && vision.CanSeePlayer(player);
@@ -123,11 +130,12 @@ public class FollowPlayer : MonoBehaviour
             lastKnown = position;
             lastContact = Time.time;
             checkingDirection = false;
-            MoveTo(lastKnown, stoppingDistance, !wasVisible, "Widzę gracza.");
+            Approach(player, grid.Walls);
             wasVisible = true;
             return;
         }
 
+        ReleaseSlot();
         bool justLostSight = wasVisible;
         wasVisible = false;
 
@@ -187,6 +195,104 @@ public class FollowPlayer : MonoBehaviour
         StopChasing("Zgubiłem gracza.");
     }
 
+    private void Approach(Transform player, LayerMask walls)
+    {
+        if (slots == null)
+        {
+            slots = player.GetComponent<AttackSlots>();
+            if (slots == null) slots = player.gameObject.AddComponent<AttackSlots>();
+        }
+
+        if (Vector2.Distance(agent.nextPosition, lastKnown) > slots.ApproachDistance)
+        {
+            bool leaving = reserved;
+            ReleaseSlot();
+            MoveTo(lastKnown, Mathf.Min(stoppingDistance, slots.ApproachDistance * 0.5f),
+                leaving || !wasVisible, "Zbliżam się do gracza.");
+            return;
+        }
+
+        float distance = Vector2.Distance(agent.nextPosition, lastKnown);
+        if (holding && distance > holdRadius + 0.15f)
+        {
+            ReleaseSlot();
+        }
+
+        if (holding && front && slots.isActiveAndEnabled)
+        {
+            HoldPosition();
+            return;
+        }
+
+        if (Time.time >= nextSlotCheck || !wasVisible)
+        {
+            nextSlotCheck = Time.time + Mathf.Max(0.15f, repathInterval);
+            bool hadSpot = reserved;
+            Vector3 oldPoint = slotPoint;
+            reserved = slots.Reserve(agent, walls, out slotPoint, out front);
+            if (!reserved)
+            {
+                StopChasing("Czekam na wolne miejsce.");
+                nextSlotCheck = Time.time + 0.35f;
+                return;
+            }
+            slotOffset = slotPoint - lastKnown;
+            float radius = ((Vector2)slotOffset).magnitude;
+            if (holding && distance > radius + 0.15f) holding = false;
+            holdRadius = radius;
+            if (ShouldHold(distance))
+            {
+                HoldPosition();
+                return;
+            }
+            bool changed = !hadSpot || (!agent.hasPath && !agent.pathPending && distance > radius + SlotStop) ||
+                Vector2.Distance(oldPoint, slotPoint) > 0.01f;
+            MoveTo(slotPoint, SlotStop, changed, front ? "Zajmuję miejsce przy graczu." : "Czekam w drugim szeregu.");
+        }
+        else if (reserved && ShouldHold(distance))
+        {
+            HoldPosition();
+            return;
+        }
+
+        IsInAttackPosition = reserved && front && !agent.pathPending &&
+            Vector2.Distance(agent.nextPosition, slotPoint) <= SlotStop + 0.06f &&
+            Vector2.Distance(agent.nextPosition, lastKnown) <= slots.AttackRange;
+    }
+
+    private bool ShouldHold(float distance)
+    {
+        if (holding) return true;
+        Vector2 towardZombie = agent.nextPosition - lastKnown;
+        bool approaching = Vector2.Dot(observedVelocity, towardZombie.normalized) > 0.01f;
+        bool nearSpot = Vector2.Distance(agent.nextPosition, lastKnown + slotOffset) <= SlotStop + 0.06f;
+        bool behind = Vector2.Dot((Vector2)slotOffset - towardZombie, towardZombie) > 0f;
+        return distance <= holdRadius + SlotStop &&
+            (approaching || nearSpot || behind || distance <= 0.001f);
+    }
+
+    private void HoldPosition()
+    {
+        holding = true;
+        slots.Hold(agent);
+        if (agent.hasPath || agent.pathPending) agent.ResetPath();
+        if (!agent.isStopped) agent.isStopped = true;
+        heldForStep = true;
+        IsChasing = true;
+        IsInAttackPosition = front && Vector2.Distance(agent.nextPosition, lastKnown) <= slots.AttackRange;
+        status = front ? "Trzymam pozycję przy graczu." : "Czekam na miejsce bez cofania.";
+    }
+
+    private void ReleaseSlot()
+    {
+        if (slots != null && reserved) slots.Release(agent);
+        holding = false;
+        reserved = false;
+        front = false;
+        IsInAttackPosition = false;
+        nextSlotCheck = 0f;
+    }
+
     private bool UsesSteps => steps != null && steps.isActiveAndEnabled;
 
     private void ReleaseStep()
@@ -198,17 +304,16 @@ public class FollowPlayer : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh)
-        {
-            turnTime = 0f;
-            return;
-        }
+        if (agent == null || !agent.isActiveAndEnabled || !agent.isOnNavMesh) return;
 
-        if (UsesSteps && IsChasing)
+        if (holding)
+        {
+            if (steps != null) steps.ClearStep();
+        }
+        else if (UsesSteps && IsChasing)
         {
             heldForStep = !steps.CanAdvance(agent.hasPath);
-            if (agent.isStopped != heldForStep)
-                agent.isStopped = heldForStep;
+            if (agent.isStopped != heldForStep) agent.isStopped = heldForStep;
         }
         else
         {
@@ -216,40 +321,31 @@ public class FollowPlayer : MonoBehaviour
             if (steps != null) steps.ClearStep();
         }
 
-        Vector2 velocity = agent.velocity;
-        if (spriteRenderer != null)
+        if (spriteRenderer == null) return;
+        Vector2 v = agent.velocity;
+        if (holding || IsInAttackPosition) v = lastKnown - agent.nextPosition;
+        bool desired = v.x > 0f ? !facingRight : facingRight;
+        if (Mathf.Abs(v.x) <= Mathf.Max(0.01f, v.magnitude * 0.1f) || desired == flipX)
+            turnTime = 0f;
+        else
         {
-            float threshold = Mathf.Max(0.01f, velocity.magnitude * 0.1f);
-            bool desired = velocity.x > 0f ? !facingRight : facingRight;
-            if (Mathf.Abs(velocity.x) <= threshold || desired == flipX)
-                turnTime = 0f;
-            else
+            turnTime += Time.deltaTime;
+            if (turnTime >= flipDelay)
             {
-                turnTime += Time.deltaTime;
-                if (turnTime >= flipDelay)
-                {
-                    flipX = desired;
-                    turnTime = 0f;
-                }
+                flipX = desired;
+                turnTime = 0f;
             }
-            if (spriteRenderer.flipX != flipX)
-                spriteRenderer.flipX = flipX;
         }
+        spriteRenderer.flipX = flipX;
     }
 
     private void MoveTo(Vector3 point, float stopAt, bool newTarget, string message)
     {
-        if (agent.stoppingDistance != stopAt)
-            agent.stoppingDistance = stopAt;
+        if (agent.stoppingDistance != stopAt) agent.stoppingDistance = stopAt;
         if (!UsesSteps && agent.isStopped) agent.isStopped = false;
 
-        bool changed = Vector2.Distance(destination, point) > 0.01f;
-        bool needsPath = !agent.hasPath && !agent.pathPending &&
-            Vector2.Distance(agent.nextPosition, point) > stopAt;
-        bool refresh = !agent.pathPending && Time.time >= nextRepath &&
-            (changed || needsPath || (agent.hasPath && agent.isPathStale));
-
-        if (!IsChasing || (newTarget && (changed || needsPath)) || refresh)
+        if (newTarget || !IsChasing || (!agent.pathPending && Time.time >= nextRepath &&
+            ((!agent.hasPath && Vector2.Distance(agent.nextPosition, point) > stopAt) || (agent.hasPath && agent.isPathStale) || Vector2.Distance(destination, point) > 0.01f)))
         {
             if (!agent.SetDestination(point))
             {
@@ -271,6 +367,7 @@ public class FollowPlayer : MonoBehaviour
 
     private void StopChasing(string reason)
     {
+        ReleaseSlot();
         if (IsChasing && agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             if (agent.hasPath || agent.pathPending) agent.ResetPath();
@@ -282,6 +379,8 @@ public class FollowPlayer : MonoBehaviour
 
     private void ResetMemory()
     {
+        ReleaseSlot();
+        slots = null;
         IsChasing = false;
         wasVisible = false;
         wasInRange = false;

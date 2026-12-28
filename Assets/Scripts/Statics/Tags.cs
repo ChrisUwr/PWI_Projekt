@@ -12,4 +12,5 @@ public class Tags
     // Custom tags
     public static string Wall = "Wall";
     public static string Enemy = "Enemy";
+    public static string Zombie = "Zombie";
 }
