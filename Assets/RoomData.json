@@ -1,0 +1,55 @@
+{
+    "rooms": [
+        {
+            "width": 15.0,
+            "height": 11.0,
+            "doors": []
+        },
+        {
+            "width": 7.0,
+            "height": 12.0,
+            "doors": []
+        },
+        {
+            "width": 15.0,
+            "height": 11.0,
+            "doors": []
+        },
+        {
+            "width": 26.0,
+            "height": 15.0,
+            "doors": []
+        },
+        {
+            "width": 16.0,
+            "height": 38.0,
+            "doors": [
+                {
+                    "position": {
+                        "x": 3.0,
+                        "y": 8.0
+                    },
+                    "direction": {
+                        "x": 0.0,
+                        "y": -1.0
+                    }
+                },
+                {
+                    "position": {
+                        "x": -7.0,
+                        "y": -2.0
+                    },
+                    "direction": {
+                        "x": 1.0,
+                        "y": 0.0
+                    }
+                }
+            ]
+        },
+        {
+            "width": 16.0,
+            "height": 38.0,
+            "doors": []
+        }
+    ]
+}

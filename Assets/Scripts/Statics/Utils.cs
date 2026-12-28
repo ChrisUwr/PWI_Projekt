@@ -4,12 +4,23 @@ using UnityEngine.InputSystem;
 
 public class Utils : MonoBehaviour
 {
+    public static float Recip(float value)
+    {
+        return 1f / value;
+    }
+
+    public static float GetModifiedStatValue(EntityStatusEffects statusEffects, EntityStatusEffects.StatusEffect effect, float rawValue)
+    {
+        return statusEffects != null 
+            ? statusEffects.GetStatValue(effect, rawValue)
+            : rawValue;
+    }
+
     public static Vector3 GetCurrentMousePosition()
     {
         Vector2 screenPos = Mouse.current.position.ReadValue();
         Vector3 screenPos3 = new Vector3(screenPos.x, screenPos.y, Camera.main.transform.position.z);
         return Camera.main.ScreenToWorldPoint(screenPos3);
-
     }
 
     public static float GetAngleTowards(Vector3 vect1, Vector3 vect2)
@@ -18,6 +29,17 @@ public class Utils : MonoBehaviour
         float angleRad = Mathf.Atan2(dirVect.y, dirVect.x);
         float angle = angleRad * Mathf.Rad2Deg;
         return angle;
+    }
+
+    public static Rect GetScreenRect(RectTransform rectTransform)
+    {
+        Vector3[] corners = new Vector3[4];
+        rectTransform.GetWorldCorners(corners);
+
+        Vector2 min = RectTransformUtility.WorldToScreenPoint(null, corners[0]);
+        Vector2 max = RectTransformUtility.WorldToScreenPoint(null, corners[2]);
+
+        return new Rect(min, max - min);
     }
 
     public static GameObject[] FindGameObjectsWithTags(params string[] tags)

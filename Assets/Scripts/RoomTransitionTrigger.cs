@@ -15,14 +15,19 @@ public class RoomTransitionTrigger : MonoBehaviour
             FindObjectsSortMode.None);
     }
 
+    private void SetPrimaryCamera(CinemachineCamera targetCamera)
+    {
+        foreach(CinemachineCamera camera in allRoomCameras)
+        {
+            camera.Priority = camera == targetCamera ? 10 : 0;
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D col)
     {
-        if (!col.CompareTag(Tags.Player))
+        if(!col.CompareTag(Tags.Player))
             return;
 
-        foreach (CinemachineCamera camera in allRoomCameras)
-        {
-            camera.Priority = camera == roomCamera ? 10 : 0;
-        }
+        SetPrimaryCamera(roomCamera);
     }
 }
