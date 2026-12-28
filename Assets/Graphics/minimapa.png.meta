@@ -1,0 +1,925 @@
+fileFormatVersion: 2
+guid: b3ca8caf8a01dda44be22c15c10742b3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4269558264687789685
+    second: minimapa_0
+  - first:
+      213: -5722516204911059586
+    second: minimapa_1
+  - first:
+      213: -7170782435646468067
+    second: minimapa_2
+  - first:
+      213: -1911672150840015143
+    second: minimapa_3
+  - first:
+      213: 9076811260723737913
+    second: minimapa_4
+  - first:
+      213: -1744543410641989970
+    second: minimapa_5
+  - first:
+      213: 3098567107796073373
+    second: minimapa_6
+  - first:
+      213: 7515951627213984925
+    second: minimapa_7
+  - first:
+      213: -8058286006174683485
+    second: minimapa_8
+  - first:
+      213: -3940142058940650799
+    second: minimapa_9
+  - first:
+      213: 5211378448177416789
+    second: minimapa_10
+  - first:
+      213: -4935914332167181763
+    second: minimapa_11
+  - first:
+      213: -1294715220954066682
+    second: minimapa_12
+  - first:
+      213: -6786271829002779322
+    second: minimapa_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 20
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 4
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: floor_corner_top_left
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 151
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -5.5, y: 1.5}
+        - {x: 10.5, y: 1.5}
+        - {x: 10.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: -10.5}
+        - {x: -5.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: b89737d116b7fb4c0800000000000000
+      internalID: -4269558264687789685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_edge_top
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 151
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: 1.5}
+        - {x: 10.5, y: 1.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7d1cd0b4d98590b0800000000000000
+      internalID: -5722516204911059586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_corner_top_right
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 151
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: 1.5}
+        - {x: 5.5, y: 1.5}
+        - {x: 5.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: d109ea10e534c7c90800000000000000
+      internalID: -7170782435646468067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_edge_left
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 123
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: -5.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: -10.5}
+        - {x: -5.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d68c2aae406875e0800000000000000
+      internalID: -1911672150840015143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_middle
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 123
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93534b820cf47fd70800000000000000
+      internalID: 9076811260723737913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_edge_right
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 123
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: 5.5, y: 10.5}
+        - {x: 5.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: eae8f61d2032ac7e0800000000000000
+      internalID: -1744543410641989970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_middle_blood
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 123
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9bf4ec1e52500b20800000000000000
+      internalID: 3098567107796073373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_middle_crack
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 123
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d94db190f260e4860800000000000000
+      internalID: 7515951627213984925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_corner_bottom_left
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 96
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10.5, y: -1.5}
+        - {x: -5.5, y: -1.5}
+        - {x: -5.5, y: 10.5}
+        - {x: -10.5, y: 10.5}
+        - {x: -10.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3aee47f62973b2090800000000000000
+      internalID: -8058286006174683485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_edge_bottom
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 95
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10.5, y: -1.5}
+        - {x: -10.5, y: -1.5}
+        - {x: -10.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1da24445cadc159c0800000000000000
+      internalID: -3940142058940650799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_corner_bottom_right
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 95
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 10.5, y: 10.5}
+        - {x: 5.5, y: 10.5}
+        - {x: 5.5, y: -1.5}
+        - {x: -10.5, y: -1.5}
+        - {x: -10.5, y: -10.5}
+        - {x: 10.5, y: -10.5}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55acdb96619825840800000000000000
+      internalID: 5211378448177416789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: floor_middle_goo
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 95
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a6a65011c108bb0800000000000000
+      internalID: -4935914332167181763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 68
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601ddb1cd5f380ee0800000000000000
+      internalID: -1294715220954066682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wall_torch
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 68
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6458c0b0ab152d1a0800000000000000
+      internalID: -6786271829002779322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_0
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 93
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47be99d94cac6674084ce8aa8285e275
+      internalID: 387027592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_1
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 65
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33b42a3d331e41b4dbdd61c31cd79297
+      internalID: -1618620396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_2
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 65
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e4c4ed1e97bc8348abf459630c081d1
+      internalID: -1025351429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_3
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 94
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fe840b390649df408c12c261837d2f4
+      internalID: -1704218226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_4
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 95
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eed52f7755a20b74b872e5c960cd3c9e
+      internalID: 89832314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_5
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 121
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0670bce52f8578408f92333ef5e2edc
+      internalID: -1060190348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_6
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 121
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae37107270447b40a8e963249f64864
+      internalID: -829468802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_7
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 121
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70b051381c5df8e4cb5f68a38856590c
+      internalID: -649933922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_8
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 93
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5853b9062fa425489d5ecfb395cade9
+      internalID: 1269164353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_9
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 93
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68b054212cd014a4a8b6c84b3f070c8e
+      internalID: -1203852051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_10
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 65
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb2bba1bc1d4b840a11ff191e99f643
+      internalID: -980766663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_11
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 65
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f638523c0045624a8d5f756b13a5a1c
+      internalID: -964669861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_12
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 65
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9969b0cf8b9c0645a47664726790f4f
+      internalID: 1585710333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_13
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 40
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08e8752980654a941b163951aa2364ff
+      internalID: -1714738769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_14
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 66
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83f7a398efa9a624bab7750f459f51fa
+      internalID: -319876011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_15
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 41
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4ce705bbc856dc418a27b48915758f4
+      internalID: -1351327711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_16
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 123
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcf7e4385ba7b6647b88129a0b3e9eba
+      internalID: 489407087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a726f8cd95169a04cb5d5eccb5266656
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      floor_corner_bottom_left: -8058286006174683485
+      floor_corner_bottom_right: 5211378448177416789
+      floor_corner_top_left: -4269558264687789685
+      floor_corner_top_right: -7170782435646468067
+      floor_edge_bottom: -3940142058940650799
+      floor_edge_left: -1911672150840015143
+      floor_edge_right: -1744543410641989970
+      floor_edge_top: -5722516204911059586
+      floor_middle: 9076811260723737913
+      floor_middle_blood: 3098567107796073373
+      floor_middle_crack: 7515951627213984925
+      floor_middle_goo: -4935914332167181763
+      minimapa_0: 387027592
+      minimapa_1: -1618620396
+      minimapa_10: -980766663
+      minimapa_11: -964669861
+      minimapa_12: 1585710333
+      minimapa_13: -1714738769
+      minimapa_14: -319876011
+      minimapa_15: -1351327711
+      minimapa_16: 489407087
+      minimapa_2: -1025351429
+      minimapa_3: -1704218226
+      minimapa_4: 89832314
+      minimapa_5: -1060190348
+      minimapa_6: -829468802
+      minimapa_7: -649933922
+      minimapa_8: 1269164353
+      minimapa_9: -1203852051
+      wall: -1294715220954066682
+      wall_torch: -6786271829002779322
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
