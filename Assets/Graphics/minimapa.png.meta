@@ -860,7 +860,7 @@ TextureImporter:
         width: 21
         height: 21
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -869,6 +869,50 @@ TextureImporter:
       bones: []
       spriteID: dcf7e4385ba7b6647b88129a0b3e9eba
       internalID: 489407087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_17
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 42
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0265b220ca60f82418d607cd9603ee3a
+      internalID: -254001520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minimapa_18
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 42
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d26f7b8cc0d4a6409eb1a45bf8e01c1
+      internalID: -822628326
       vertices: []
       indices: 
       edges: []
@@ -908,6 +952,8 @@ TextureImporter:
       minimapa_14: -319876011
       minimapa_15: -1351327711
       minimapa_16: 489407087
+      minimapa_17: -254001520
+      minimapa_18: -822628326
       minimapa_2: -1025351429
       minimapa_3: -1704218226
       minimapa_4: 89832314
