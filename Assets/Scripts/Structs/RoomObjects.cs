@@ -5,16 +5,16 @@ public class RoomObjects
     [System.Serializable]
     public class Room
     {
-        float width;
-        float height;
-        Door[] doors;
+        public float width;
+        public float height;
+        public Door[] doors;
     }
 
     [System.Serializable]
     public class Door
     {
-        Vector2 position;
-        Vector2 direction;
+        public Vector2 position;
+        public Vector2 direction;
     }
 
     [System.Serializable]
@@ -26,7 +26,7 @@ public class RoomObjects
     [System.Serializable]
     public class RoomGenerationOutputData
     {
-        Vector2[] centers;
-        int[] roomTypes;
+        public Vector2[] centers;
+        public int[] roomTypes;
     }
 }
