@@ -6,6 +6,7 @@ using System.Collections;
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private Item equippedItem;
+    public bool canAttack;
 
     private PlayerMovement playerMovement;
     private EntityStatusEffects entityStatusEffects;
@@ -66,7 +67,7 @@ public class PlayerAttack : MonoBehaviour
                 continue;
             }
 
-            if(!isAttacking)
+            if(!isAttacking || !canAttack)
             {
                 yield return null;
                 continue;
@@ -116,7 +117,7 @@ public class PlayerAttack : MonoBehaviour
                 continue;
             }
 
-            if(!isAttacking)
+            if(!isAttacking || !canAttack)
             {
                 yield return null;
                 continue;

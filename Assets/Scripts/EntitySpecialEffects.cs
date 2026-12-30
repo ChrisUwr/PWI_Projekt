@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(EntityHealth))]
 public class EntitySpecialEffects : MonoBehaviour
@@ -17,6 +18,9 @@ public class EntitySpecialEffects : MonoBehaviour
     private float regenTickTimer;
 
     private EntityHealth entityHealth;
+    private PlayerMovement playerMovement;
+    private PlayerAttack playerAttack;
+    private SpriteRenderer spriteRenderer;
 
     public enum SpecialEffect
     {
@@ -41,6 +45,9 @@ public class EntitySpecialEffects : MonoBehaviour
     private void Awake()
     {
         entityHealth = GetComponent<EntityHealth>();
+        playerMovement = GetComponent<PlayerMovement>();
+        playerAttack = GetComponent<PlayerAttack>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void ApplySpecialEffect(SpecialEffect effect, int strength, float duration)
@@ -59,7 +66,68 @@ public class EntitySpecialEffects : MonoBehaviour
             case SpecialEffect.InstantHealth:
                 entityHealth.Heal(strength);
                 break;
+            case SpecialEffect.Freezing:
+                ApplyFreeze(duration);
+                break;
+            case SpecialEffect.Grounded:
+                ApplyGrounded(duration);
+                break;
+            case SpecialEffect.Invisibility:
+                ApplyInvisibility(duration);
+                break;
         }
+    }
+
+    public void ApplyInvisibility(float duration)
+    {
+        StartCoroutine(InvisibilityCoroutine(duration));
+    }
+
+    private IEnumerator InvisibilityCoroutine(float duration)
+    {
+        if(spriteRenderer)
+            spriteRenderer.enabled = false;
+
+        yield return new WaitForSeconds(duration);
+
+        if(spriteRenderer)
+            spriteRenderer.enabled = true;
+    }
+
+    public void ApplyFreeze(float duration)
+    {
+        StartCoroutine(FreezeCoroutine(duration));
+    }
+
+    private IEnumerator FreezeCoroutine(float duration)
+    {
+        if(playerMovement)
+            playerMovement.canMove = false;
+        if(playerAttack)
+            playerAttack.canAttack = false;
+
+        yield return new WaitForSeconds(duration);
+
+        if(playerMovement)
+            playerMovement.canMove = true;
+        if(playerAttack)
+            playerAttack.canAttack = true;
+    }
+
+    public void ApplyGrounded(float duration)
+    {
+        StartCoroutine(GroundedCoroutine(duration));
+    }
+
+    private IEnumerator GroundedCoroutine(float duration)
+    {
+        if(playerMovement)
+            playerMovement.canMove = false;
+
+        yield return new WaitForSeconds(duration);
+
+        if(playerMovement)
+            playerMovement.canMove = true;
     }
 
     public void ApplyPoison(int damagePerTick, float duration)

@@ -16,6 +16,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement Stats")]
     [SerializeField] private float _moveSpeed = 1f;
     [SerializeField] private bool turnTowardsMouse = false;
+    public bool canMove = true;
 
     private Vector2 _facingDirection;
     public Vector2 FacingDirection { get => _facingDirection; private set => _facingDirection = value; }
@@ -59,6 +60,9 @@ public class PlayerMovement : MonoBehaviour
 
     private void MoveController()
     {
+        if(!canMove)
+            return;
+            
         Vector2 moveVect = direction.normalized * moveSpeed * Time.deltaTime;
         rb.MovePosition(rb.position + moveVect);
     }
