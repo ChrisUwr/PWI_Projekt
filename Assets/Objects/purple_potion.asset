@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: babdcb76162a9374b8bc51f5f27dc51e, type: 3}
+  m_Name: purple_potion
+  m_EditorClassIdentifier: Assembly-CSharp::Potion
+  Icon: {fileID: 8501360303440557021, guid: 4d15f81e86136c34fae4263fbc755c76, type: 3}
+  Name: purple potion
+  Description: 
+  SecondaryIcon: {fileID: -3205013232762683905, guid: c62978d65f5675941b5cdcdce45a7cc0, type: 3}
+  EffectType: 0
+  Effect: 1
+  Duration: 10
+  Strength: 2
+  Color: {r: 1, g: 0, b: 0.9561806, a: 1}
+  Tier: 1
+  Floor: 1

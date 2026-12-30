@@ -4,8 +4,17 @@ using System.Linq;
 public class BrewingController : MonoBehaviour
 {
     public Recipe[] RecipeMaster;
+    public CombineRecipe[] CombineRecipeMaster;
 
     private PlayerInventory playerInventory;
+
+    [System.Serializable]
+    public class CombineRecipe
+    {
+        public Item Item1;
+        public Item Item2;
+        public Item ResultItem;
+    }
 
     [System.Serializable]
     public class Recipe
@@ -30,6 +39,23 @@ public class BrewingController : MonoBehaviour
         {
             Debug.LogError("PlayerInventory not found.");
         }
+    }
+
+    public Item GetCombinationResult(Item item1, Item item2)
+    {
+        if(item1 == null || item2 == null)
+            return null;
+            
+        foreach(CombineRecipe recipe in CombineRecipeMaster)
+        {
+            if ((recipe.Item1 == item1 && recipe.Item2 == item2) ||
+                (recipe.Item1 == item2 && recipe.Item2 == item1))
+            {
+                return recipe.ResultItem;
+            }
+        }
+
+        return null;
     }
 
     public void Craft()

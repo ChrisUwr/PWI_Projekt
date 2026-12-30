@@ -656,6 +656,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1112976543}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &95620471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1560,6 +1561,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 236111845}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &261830662
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1861,6 +1863,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1387636619}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &346134089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2091,6 +2094,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1260436011}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!224 &378086007
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3095,6 +3099,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1436354449}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &559921620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3206,6 +3211,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 250600299}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &588142195
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4502,6 +4508,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1695786050}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &724349735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4644,6 +4651,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 143695325}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &775440497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6033,6 +6041,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 666246495}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1158073527
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6432,6 +6441,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 820545082}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1250713647
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6530,7 +6540,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1527496187}
+      - m_Target: {fileID: 1459565375}
         m_TargetAssemblyTypeName: BrewingController, Assembly-CSharp
         m_MethodName: Craft
         m_Mode: 1
@@ -6691,6 +6701,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1056992637}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1258645385
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6952,6 +6963,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 35518655}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1335430366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7213,6 +7225,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1524846310}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1404987130
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7576,6 +7589,65 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a97f53486d3d88042821d69cb70123cc, type: 3}
+--- !u!1 &1459565374
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1459565376}
+  - component: {fileID: 1459565375}
+  m_Layer: 5
+  m_Name: BrewingController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1459565375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459565374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52ad1f4acb95b924c914e4fa2bd243d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BrewingController
+  RecipeMaster:
+  - Name: 
+    CraftingIngredients:
+    - {fileID: 11400000, guid: a10ec8a9c870df44d84fab0f12de9951, type: 2}
+    - {fileID: 11400000, guid: e8732fea5ec7f4b41b29ae4cab4d425e, type: 2}
+    - {fileID: 11400000, guid: af4f4ce10e7934413b80efa284c5f912, type: 2}
+    CraftedItem: {fileID: 11400000, guid: 2588bd533e4fa2348bc2e6d40f9cd310, type: 2}
+  CombineRecipeMaster:
+  - Item1: {fileID: 11400000, guid: f672c7c615849be43bc23ad2fc1cf91f, type: 2}
+    Item2: {fileID: 11400000, guid: 2588bd533e4fa2348bc2e6d40f9cd310, type: 2}
+    ResultItem: {fileID: 11400000, guid: e79e5ebb10370424eb4936c70090e95b, type: 2}
+--- !u!224 &1459565376
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1459565374}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 960, y: 540}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1472193385
 GameObject:
   m_ObjectHideFlags: 0
@@ -7826,7 +7898,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1527496186}
-  - component: {fileID: 1527496187}
   m_Layer: 5
   m_Name: Brewing
   m_TagString: Untagged
@@ -7855,25 +7926,6 @@ RectTransform:
   m_AnchoredPosition: {x: 238, y: 235}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1527496187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1527496185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 52ad1f4acb95b924c914e4fa2bd243d9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BrewingController
-  RecipeMaster:
-  - Name: 
-    CraftingIngredients:
-    - {fileID: 11400000, guid: a10ec8a9c870df44d84fab0f12de9951, type: 2}
-    - {fileID: 11400000, guid: e8732fea5ec7f4b41b29ae4cab4d425e, type: 2}
-    - {fileID: 11400000, guid: af4f4ce10e7934413b80efa284c5f912, type: 2}
-    CraftedItem: {fileID: 11400000, guid: 2588bd533e4fa2348bc2e6d40f9cd310, type: 2}
 --- !u!1001 &1534262735
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8186,6 +8238,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1329907052}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1590820907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9780,6 +9833,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 988617119}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1866618678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9891,6 +9945,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1120477779}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1873827353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10002,6 +10057,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 898386484}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &1928666538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10419,6 +10475,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 1508230473}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &2043441060
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10806,6 +10863,7 @@ MonoBehaviour:
   secondaryImage: {fileID: 947713589}
   playerInventory: {fileID: 677654568}
   inventoryUI: {fileID: 0}
+  brewingController: {fileID: 0}
 --- !u!114 &2089490563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11348,6 +11406,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
+  - {fileID: 1459565376}
   - {fileID: 619394802}
   - {fileID: 748760491}
   - {fileID: 677654562}

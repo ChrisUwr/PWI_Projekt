@@ -130,6 +130,14 @@ public class PlayerInventory : MonoBehaviour
         inventoryUI.UpdateInventory(Inventory);
     }
 
+    public void CombineItems(int id1, int id2, Item newItem)
+    {
+        Inventory[id1] = null;
+        Inventory[id2] = newItem;
+        playerAttack.SetEquippedItem(Inventory[currentHotbarSlot]);
+        inventoryUI.UpdateInventory(Inventory);
+    }
+
     public void SwapItems(int id1, int id2)
     {
         Item temp = Inventory[id1];

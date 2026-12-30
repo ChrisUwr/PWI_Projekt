@@ -18,6 +18,23 @@ public class EntitySpecialEffects : MonoBehaviour
 
     private EntityHealth entityHealth;
 
+    public enum SpecialEffect
+    {
+        None,
+        Poison,
+        Healing,
+        InstantDamage,
+        InstantHealth,
+        Freezing,
+        Burning,
+        Vampire, // hitting enemies heals you
+        Thorns, // enemies who deal damage to you get damaged back
+        Electrocution, // deals damage over time + stuns each tick
+        Grounded, // you cannot move but can attack
+        Explosion,
+        Invisibility // hides sprite
+    }
+
     public bool IsPoisoned => poisonTimeLeft > 0f;
     public bool IsRegenerating => regenTimeLeft > 0f;
 
@@ -26,20 +43,20 @@ public class EntitySpecialEffects : MonoBehaviour
         entityHealth = GetComponent<EntityHealth>();
     }
 
-    public void ApplySpecialEffect(EntityStatusEffects.SpecialEffect effect, int strength, float duration)
+    public void ApplySpecialEffect(SpecialEffect effect, int strength, float duration)
     {
         switch (effect)
         {
-            case EntityStatusEffects.SpecialEffect.Poison:
+            case SpecialEffect.Poison:
                 ApplyPoison(strength, duration);
                 break;
-            case EntityStatusEffects.SpecialEffect.Healing:
+            case SpecialEffect.Healing:
                 ApplyRegeneration(strength, duration);
                 break;
-            case EntityStatusEffects.SpecialEffect.InstantDamage:
+            case SpecialEffect.InstantDamage:
                 entityHealth.TakeDamage(strength);
                 break;
-            case EntityStatusEffects.SpecialEffect.InstantHealth:
+            case SpecialEffect.InstantHealth:
                 entityHealth.Heal(strength);
                 break;
         }

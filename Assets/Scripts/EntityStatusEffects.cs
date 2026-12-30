@@ -61,16 +61,6 @@ public class EntityStatusEffects : MonoBehaviour
         PassiveHealing
     }
 
-    // Used in EntitySpecialEffects.cs
-    public enum SpecialEffect
-    {
-        None,
-        Poison,
-        Healing,
-        InstantDamage,
-        InstantHealth
-    }
-
     public float GetStatValue(StatusEffect stat, float rawValue)
     {
         if(stat == StatusEffect.None)

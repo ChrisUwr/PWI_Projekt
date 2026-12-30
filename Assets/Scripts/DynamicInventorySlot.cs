@@ -17,6 +17,7 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
     [SerializeField] private Image secondaryImage;
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private InventoryUI inventoryUI;
+    [SerializeField] private BrewingController brewingController;
 
     private PointerOverUIHandler pointerOverUIHandler;
 
@@ -29,6 +30,9 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
         rectTransform = GetComponent<RectTransform>();
         canvas = GetComponentInParent<Canvas>();
         pointerOverUIHandler = GetComponent<PointerOverUIHandler>();
+        
+        if(brewingController == null)
+            brewingController = FindFirstObjectByType<BrewingController>();
 
         if(playerInventory == null)
             playerInventory = FindFirstObjectByType<PlayerInventory>();
@@ -107,7 +111,18 @@ public class DynamicInventorySlot : MonoBehaviour, IBeginDragHandler, IDragHandl
             int overlapId = inventoryUI.GetOverlappingSlotId(rectTransform);
             if(overlapId >= 0)
             {
-                playerInventory.SwapItems(slotId, overlapId);
+                if(eventData.button == PointerEventData.InputButton.Left)
+                {
+                    playerInventory.SwapItems(slotId, overlapId);
+                }
+                else if(eventData.button == PointerEventData.InputButton.Right)
+                {
+                    Item result = brewingController.GetCombinationResult(playerInventory.Inventory[slotId], playerInventory.Inventory[overlapId]);
+                    if(result != null)
+                    {
+                        playerInventory.CombineItems(slotId, overlapId, result);
+                    }
+                }
             }
         }
 
