@@ -12,6 +12,8 @@ public class Projectile : MonoBehaviour
     public int damage;
     [SerializeField] private float speed;
     [SerializeField] private float distance;
+    [SerializeField] private bool isPiercing = false;
+    [SerializeField] private bool isBoomerang = false;
 
     private void Awake()
     {
@@ -22,12 +24,26 @@ public class Projectile : MonoBehaviour
     private void Start()
     {
         ProjectileController();
-        StartCoroutine(ProjectileDestroyer());
+
+        if(isBoomerang)
+            StartCoroutine(BoomerangController());
+        else
+            StartCoroutine(ProjectileDestroyer());
     }
 
     private void ProjectileController()
     {
         rb.linearVelocity = transform.up * speed;
+    }
+
+    private IEnumerator BoomerangController()
+    {
+        float time = distance / speed;
+        yield return new WaitForSeconds(time);
+        rb.linearVelocity = -transform.up * speed;
+        yield return new WaitForSeconds(time);
+        
+        Destroy(gameObject);
     }
 
     private IEnumerator ProjectileDestroyer()
@@ -48,7 +64,9 @@ public class Projectile : MonoBehaviour
             }
 
             Debug.Log("Hit target!");
-            Destroy(gameObject);
+
+            if(!isPiercing)
+                Destroy(gameObject);
         }
     }
 }

@@ -63,7 +63,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 15
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -125,15 +125,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: pistol_0
+      name: knife
       rect:
         serializedVersion: 2
-        x: 12
-        y: 34
-        width: 13
-        height: 14
+        x: 18
+        y: 36
+        width: 12
+        height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -147,15 +147,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pistol_1
+      name: crossbow
       rect:
         serializedVersion: 2
-        x: 32
-        y: 24
-        width: 13
-        height: 11
+        x: 55
+        y: 36
+        width: 12
+        height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -169,15 +169,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pistol_2
+      name: pistol
       rect:
         serializedVersion: 2
-        x: 12
-        y: 25
-        width: 14
-        height: 7
+        x: 38
+        y: 37
+        width: 12
+        height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -191,15 +191,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pistol_3
+      name: shotgun
       rect:
         serializedVersion: 2
-        x: 12
-        y: 8
-        width: 13
-        height: 14
+        x: 18
+        y: 22
+        width: 12
+        height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -213,15 +213,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: pistol_4
+      name: uzi
       rect:
         serializedVersion: 2
-        x: 32
-        y: 8
-        width: 14
-        height: 13
+        x: 38
+        y: 22
+        width: 12
+        height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -234,11 +234,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: plasma_gun
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 21
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d04b2f26e9a8aa545be94560f33d7034
+      internalID: -787148455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: ac35d6351f4eadc47bac11be2a5ee546
     internalID: 0
     vertices: []
     indices: 
@@ -248,11 +270,12 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      pistol_0: -4854829337826818713
-      pistol_1: -5900747555884359866
-      pistol_2: -9044998883933546132
-      pistol_3: -1047946430589172204
-      pistol_4: -247361163814606302
+      crossbow: -5900747555884359866
+      knife: -4854829337826818713
+      pistol: -9044998883933546132
+      plasma_gun: -787148455
+      shotgun: -1047946430589172204
+      uzi: -247361163814606302
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

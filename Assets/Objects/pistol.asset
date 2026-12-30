@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54576e5092c3f0342bafe29822371755, type: 3}
   m_Name: pistol
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeapon
-  Icon: {fileID: 21300000, guid: 2f23ec0786926874cbe61c2966c9b95a, type: 3}
+  Icon: {fileID: -9044998883933546132, guid: 173b744aaab92324a9384ed4695cc6d4, type: 3}
   Name: 
   Description: 
   Damage: 1
